@@ -1,0 +1,53 @@
+:root {
+    /* Warna utama (dapat diubah Superadmin di Fase 4) */
+    --color-primary: #44ad9f;
+    --color-secondary: #f73a38;
+    --color-accent: #e3faa2;
+    --color-dark: #174d0b;
+    --color-brown: #291000;
+
+    /* Warna netral */
+    --color-white: #ffffff;
+    --color-bg: #f7faf9;
+    --color-border: #dce8e5;
+    --color-text: #174d0b;
+    --color-text-muted: #5b7556;
+
+    /* Turunan warna */
+    --color-primary-dark: #348a7f;
+    --color-primary-soft: #e6f5f2;
+    --color-secondary-dark: #d42a28;
+
+    /* Status */
+    --color-success: #2e9e6a;
+    --color-danger: #f73a38;
+    --color-warning: #e0a100;
+
+    /* Bentuk */
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 22px;
+    --radius-full: 999px;
+
+    /* Bayangan lembut */
+    --shadow-sm: 0 1px 3px rgba(23, 77, 11, 0.08);
+    --shadow-md: 0 8px 24px rgba(23, 77, 11, 0.1);
+    --shadow-lg: 0 18px 48px rgba(23, 77, 11, 0.14);
+
+    /* Transisi */
+    --transition-fast: 150ms ease;
+    --transition-base: 250ms ease;
+
+    /* Tipografi */
+    --font-sans: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+
+    /* Jarak */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-7: 48px;
+    --space-8: 64px;
+}
