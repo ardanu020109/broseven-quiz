@@ -1,4 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { useAuth } from '@/composables/useAuth';
+
+const DashboardPlaceholder = () => import('@/pages/shared/DashboardPlaceholderPage.vue');
 
 const routes = [
     {
@@ -7,9 +10,34 @@ const routes = [
         component: () => import('@/pages/public/HomePage.vue'),
     },
     {
+        path: '/login',
+        name: 'login',
+        component: () => import('@/pages/auth/LoginPage.vue'),
+        meta: { guestOnly: true, title: 'Masuk' },
+    },
+    {
+        path: '/superadmin',
+        name: 'superadmin.dashboard',
+        component: DashboardPlaceholder,
+        meta: { requiresAuth: true, roles: ['superadmin'], title: 'Dashboard Superadmin' },
+    },
+    {
+        path: '/teacher',
+        name: 'teacher.dashboard',
+        component: DashboardPlaceholder,
+        meta: { requiresAuth: true, roles: ['teacher'], title: 'Dashboard Teacher' },
+    },
+    {
+        path: '/student',
+        name: 'student.dashboard',
+        component: DashboardPlaceholder,
+        meta: { requiresAuth: true, roles: ['student'], title: 'Dashboard Student' },
+    },
+    {
         path: '/:pathMatch(.*)*',
         name: 'not-found',
         component: () => import('@/pages/NotFoundPage.vue'),
+        meta: { title: 'Halaman tidak ditemukan' },
     },
 ];
 
@@ -17,6 +45,33 @@ const router = createRouter({
     history: createWebHistory(),
     routes,
     scrollBehavior: () => ({ top: 0 }),
+});
+
+router.beforeEach(async (to) => {
+    const auth = useAuth();
+
+    await auth.init();
+
+    const user = auth.user.value;
+
+    if (to.meta.requiresAuth && !user) {
+        return { name: 'login' };
+    }
+
+    if (to.meta.guestOnly && user) {
+        return user.dashboard_path;
+    }
+
+    if (to.meta.roles && !to.meta.roles.includes(user.role)) {
+        return user.dashboard_path;
+    }
+
+    return true;
+});
+
+router.afterEach((to) => {
+    const base = 'BroSeven! Quiz';
+    document.title = to.meta.title ? `${to.meta.title} · ${base}` : base;
 });
 
 export default router;
