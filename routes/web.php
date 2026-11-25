@@ -1,12 +1,17 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\PublicLandingController;
 use App\Http\Controllers\Api\SystemController;
+use App\Http\Controllers\SpaController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('api')->group(function () {
     // SEMENTARA (hapus sebelum deployment)
     Route::get('/ping', [SystemController::class, 'ping']);
+
+    // Publik
+    Route::get('/public/landing', PublicLandingController::class)->middleware('throttle:60,1');
 
     Route::post('/auth/login', [AuthController::class, 'login']);
 
@@ -30,4 +35,4 @@ Route::prefix('api')->group(function () {
 });
 
 // Semua URL non-API diarahkan ke SPA (Vue Router).
-Route::view('/{any?}', 'app')->where('any', '^(?!api(/|$)).*$');
+Route::get('/{any?}', SpaController::class)->where('any', '^(?!api(/|$)).*$');

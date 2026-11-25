@@ -1,96 +1,64 @@
 <script setup>
-import { ref } from 'vue';
-import { ping } from '@/services/systemService';
+import { nextTick, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import { useSite } from '@/composables/useSite';
+import PublicNavbar from '@/components/public/PublicNavbar.vue';
+import HeroSection from '@/components/public/HeroSection.vue';
+import AboutSection from '@/components/public/AboutSection.vue';
+import VisionMissionSection from '@/components/public/VisionMissionSection.vue';
+import FeaturesSection from '@/components/public/FeaturesSection.vue';
+import ProceduresSection from '@/components/public/ProceduresSection.vue';
+import FaqSection from '@/components/public/FaqSection.vue';
+import CtaSection from '@/components/public/CtaSection.vue';
+import PublicFooter from '@/components/public/PublicFooter.vue';
 
-const loading = ref(false);
-const result = ref(null);
-const errorMessage = ref('');
+const route = useRoute();
+const { data, loading, error, load } = useSite();
 
-const palette = [
-    { name: 'Primary Teal', hex: '#44AD9F' },
-    { name: 'Secondary Red', hex: '#F73A38' },
-    { name: 'Accent Lime', hex: '#E3FAA2' },
-    { name: 'Dark Green', hex: '#174D0B' },
-    { name: 'Dark Brown', hex: '#291000' },
-    { name: 'Light BG', hex: '#F7FAF9' },
-];
+onMounted(async () => {
+    // Selalu ambil konten terbaru agar perubahan Superadmin langsung terlihat.
+    await load(true);
+    await nextTick();
 
-async function checkConnection() {
-    loading.value = true;
-    errorMessage.value = '';
-    result.value = null;
-
-    try {
-        result.value = await ping();
-    } catch (error) {
-        errorMessage.value =
-            error.response?.data?.message ?? error.message ?? 'Gagal terhubung ke server.';
-    } finally {
-        loading.value = false;
+    // Jika URL membawa hash (mis. /#faq), scroll setelah konten tampil.
+    if (route.hash) {
+        document.getElementById(route.hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
     }
-}
+});
 </script>
 
 <template>
-    <main class="setup-check">
-        <section class="setup-check__card">
-            <span class="setup-check__badge">Fase 1 · Persiapan</span>
+    <div v-if="data" class="public">
+        <PublicNavbar :site="data.site" />
 
-            <h1 class="setup-check__title">BroSeven! <span>Quiz</span></h1>
+        <main>
+            <HeroSection :hero="data.hero" />
+            <AboutSection :about="data.about" />
+            <VisionMissionSection :vision="data.vision" :mission="data.mission" />
+            <FeaturesSection :features="data.features" />
+            <ProceduresSection :procedures="data.procedures" />
+            <FaqSection :faqs="data.faqs" />
+            <CtaSection :cta="data.cta" />
+        </main>
 
-            <p class="text-muted">
-                Laravel 13, Vue 3, dan Vite sudah terpasang. Klik tombol di bawah untuk memastikan
-                frontend, backend, dan database saling terhubung.
-            </p>
+        <PublicFooter
+            :site="data.site"
+            :contact="data.contact"
+            :social="data.social"
+            :footer="data.footer"
+        />
+    </div>
 
-            <div class="setup-check__actions">
-                <button
-                    type="button"
-                    class="btn btn--primary"
-                    :disabled="loading"
-                    @click="checkConnection"
-                >
-                    <i class="bi bi-activity"></i>
-                    {{ loading ? 'Memeriksa...' : 'Tes koneksi server & database' }}
-                </button>
-            </div>
+    <div v-else-if="loading" class="public-state" role="status">
+        <span class="spinner"></span>
+        <p>Memuat halaman...</p>
+    </div>
 
-            <p v-if="errorMessage" class="setup-check__error" role="alert">
-                {{ errorMessage }}
-            </p>
-
-            <ul v-if="result" class="setup-check__result">
-                <li>
-                    <span>Aplikasi</span>
-                    <strong>{{ result.app }}</strong>
-                </li>
-                <li>
-                    <span>Laravel</span>
-                    <strong>{{ result.laravel }}</strong>
-                </li>
-                <li>
-                    <span>PHP</span>
-                    <strong>{{ result.php }}</strong>
-                </li>
-                <li>
-                    <span>Database</span>
-                    <strong :class="result.database ? 'is-ok' : 'is-fail'">
-                        {{ result.database ? 'Terhubung' : 'Gagal terhubung' }}
-                    </strong>
-                </li>
-            </ul>
-
-            <div class="setup-check__palette">
-                <div
-                    v-for="color in palette"
-                    :key="color.hex"
-                    class="setup-check__swatch"
-                    :style="{ '--swatch': color.hex }"
-                >
-                    <strong>{{ color.name }}</strong>
-                    <span>{{ color.hex }}</span>
-                </div>
-            </div>
-        </section>
-    </main>
+    <div v-else class="public-state" role="alert">
+        <h2>Halaman tidak dapat dimuat</h2>
+        <p>{{ error }}</p>
+        <button type="button" class="btn btn--primary" @click="load(true)">
+            <i class="bi bi-arrow-clockwise"></i> Coba lagi
+        </button>
+    </div>
 </template>

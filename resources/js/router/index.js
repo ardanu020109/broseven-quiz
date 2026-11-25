@@ -44,7 +44,18 @@ const routes = [
 const router = createRouter({
     history: createWebHistory(),
     routes,
-    scrollBehavior: () => ({ top: 0 }),
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition;
+        }
+
+        if (to.hash) {
+            // top: offset untuk navbar sticky
+            return { el: to.hash, top: 88, behavior: 'smooth' };
+        }
+
+        return { top: 0 };
+    },
 });
 
 router.beforeEach(async (to) => {
@@ -70,7 +81,7 @@ router.beforeEach(async (to) => {
 });
 
 router.afterEach((to) => {
-    const base = 'BroSeven! Quiz';
+    const base = document.documentElement.dataset.siteName || 'BroSeven! Quiz';
     document.title = to.meta.title ? `${to.meta.title} · ${base}` : base;
 });
 
