@@ -15,12 +15,29 @@ const routes = [
         component: () => import('@/pages/auth/LoginPage.vue'),
         meta: { guestOnly: true, title: 'Masuk' },
     },
+
+    // ---------------- Superadmin (memakai layout dashboard) ----------------
     {
         path: '/superadmin',
-        name: 'superadmin.dashboard',
-        component: DashboardPlaceholder,
-        meta: { requiresAuth: true, roles: ['superadmin'], title: 'Dashboard Superadmin' },
+        component: () => import('@/layouts/DashboardLayout.vue'),
+        meta: { requiresAuth: true, roles: ['superadmin'] },
+        children: [
+            {
+                path: '',
+                name: 'superadmin.dashboard',
+                component: DashboardPlaceholder,
+                meta: { title: 'Dashboard Superadmin' },
+            },
+            {
+                path: 'website',
+                name: 'superadmin.website',
+                component: () => import('@/pages/superadmin/website/WebsiteSettingsPage.vue'),
+                meta: { title: 'Pengaturan Website' },
+            },
+        ],
     },
+
+    // ---------------- Teacher & Student (layout dibuat di fase berikutnya) ----------------
     {
         path: '/teacher',
         name: 'teacher.dashboard',
@@ -33,6 +50,7 @@ const routes = [
         component: DashboardPlaceholder,
         meta: { requiresAuth: true, roles: ['student'], title: 'Dashboard Student' },
     },
+
     {
         path: '/:pathMatch(.*)*',
         name: 'not-found',

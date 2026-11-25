@@ -1,0 +1,493 @@
+/* ---------- Panel ---------- */
+.panel {
+    padding: var(--space-5);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.panel__section + .panel__section {
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px dashed var(--color-border);
+}
+
+.panel__title {
+    margin-bottom: var(--space-1);
+    font-size: 1.1rem;
+}
+
+.panel__lead {
+    margin-bottom: var(--space-4);
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+}
+
+.panel__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+/* ---------- Tab ---------- */
+.tabs {
+    display: flex;
+    gap: var(--space-2);
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-2);
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.tabs__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: 10px 16px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-full);
+    background: var(--color-white);
+    color: var(--color-text-muted);
+    font-weight: 600;
+    font-size: 0.92rem;
+    white-space: nowrap;
+    transition: background var(--transition-fast), color var(--transition-fast),
+        border-color var(--transition-fast);
+}
+
+.tabs__item:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary-dark);
+}
+
+.tabs__item.is-active {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--color-white);
+}
+
+.tabs__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--color-danger);
+    box-shadow: 0 0 0 2px var(--color-white);
+}
+
+/* ---------- Form tambahan ---------- */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+}
+
+.form-grid .is-full {
+    grid-column: 1 / -1;
+}
+
+textarea.form-control {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.form-required {
+    color: var(--color-danger);
+}
+
+.form-hint {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+}
+
+/* ---------- Switch ---------- */
+.switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.switch input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.switch__track {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: #c5d3cf;
+    transition: background var(--transition-fast);
+}
+
+.switch__track::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast);
+}
+
+.switch input:checked + .switch__track {
+    background: var(--color-primary);
+}
+
+.switch input:checked + .switch__track::after {
+    transform: translateX(20px);
+}
+
+.switch input:focus-visible + .switch__track {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+/* ---------- Tombol ikon & badge ---------- */
+.icon-btn {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.icon-btn:hover:not(:disabled) {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+}
+
+.icon-btn--danger:hover:not(:disabled) {
+    background: #fde8e8;
+    color: var(--color-danger);
+}
+
+.icon-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.badge--muted {
+    background: #edf1f0;
+    color: var(--color-text-muted);
+}
+
+.badge--warning {
+    background: #fff4d6;
+    color: #8a6500;
+}
+
+/* ---------- State ---------- */
+.state-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-8) var(--space-5);
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.state-block .spinner {
+    width: 34px;
+    height: 34px;
+    color: var(--color-primary);
+}
+
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-7) var(--space-5);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    text-align: center;
+}
+
+.empty-state > i {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-size: 1.8rem;
+}
+
+.empty-state p {
+    max-width: 380px;
+    color: var(--color-text-muted);
+}
+
+/* ---------- Daftar yang bisa diurutkan ---------- */
+.item-list {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.item-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+}
+
+.item-card:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.item-card--inactive {
+    background: #f6f8f7;
+}
+
+.item-card--inactive .item-card__title {
+    color: var(--color-text-muted);
+}
+
+.item-card__number {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.item-card__body {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-card__title {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    font-weight: 700;
+}
+
+.item-card__text {
+    margin-top: 2px;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.item-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.item-editor {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+}
+
+.item-editor__fields {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: var(--space-3);
+}
+
+.item-editor__actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.row-input {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.row-input .form-control {
+    flex: 1;
+}
+
+.add-row {
+    margin-top: var(--space-4);
+}
+
+/* ---------- Upload gambar ---------- */
+.image-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.image-field__preview {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 150px;
+    overflow: hidden;
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    color: var(--color-text-muted);
+    font-size: 2rem;
+}
+
+.image-field__preview--small {
+    width: 96px;
+    height: 96px;
+}
+
+.image-field__preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.image-field__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.image-field input[type='file'] {
+    display: none;
+}
+
+/* ---------- Color picker ---------- */
+.color-field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.color-field__picker {
+    flex-shrink: 0;
+    width: 48px;
+    height: 46px;
+    padding: 3px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    cursor: pointer;
+}
+
+.color-field__text {
+    font-family: ui-monospace, Consolas, monospace;
+    text-transform: uppercase;
+}
+
+/* ---------- Ikon ---------- */
+.icon-field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.icon-field__preview {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    font-size: 1.3rem;
+}
+
+/* ---------- Contoh warna ---------- */
+.sample {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+}
+
+.sample__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.sample__banner {
+    align-self: stretch;
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: var(--color-white);
+    font-weight: 700;
+}
+
+.sample__chip {
+    display: inline-flex;
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    background: var(--color-brown);
+    color: var(--color-white);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+@media (max-width: 720px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .item-card {
+        flex-wrap: wrap;
+    }
+
+    .item-card__actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
+}

@@ -1,0 +1,14 @@
+/*
+ * Variabel turunan di :root dihitung sekali di :root, sehingga tidak ikut berubah
+ * ketika warna dasar ditimpa pada elemen anak. Kelas ini menghitung ulang turunan
+ * di dalam area tertentu (preview dan contoh warna di pengaturan Superadmin).
+ */
+.theme-scope {
+    --color-text: var(--color-dark);
+    --color-primary-dark: color-mix(in srgb, var(--color-primary) 80%, #000);
+    --color-primary-soft: color-mix(in srgb, var(--color-primary) 12%, #fff);
+    --color-secondary-dark: color-mix(in srgb, var(--color-secondary) 82%, #000);
+    --color-border: color-mix(in srgb, var(--color-primary) 22%, #fff);
+    --color-text-muted: color-mix(in srgb, var(--color-dark) 70%, #fff);
+    color: var(--color-text);
+}

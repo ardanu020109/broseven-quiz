@@ -1,10 +1,14 @@
 <script setup>
-import { reactive, ref } from 'vue';
+import { onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuth } from '@/composables/useAuth';
+import { useSite } from '@/composables/useSite';
 
 const router = useRouter();
 const { login } = useAuth();
+const { data: siteData, load: loadSite } = useSite();
+
+onMounted(() => loadSite());
 
 const form = reactive({
     login: '',
@@ -69,8 +73,9 @@ async function submit() {
     <main class="auth">
         <section class="auth__brand">
             <div class="auth__logo">
-                <span class="auth__logo-mark"><i class="bi bi-mortarboard-fill"></i></span>
-                <span>BroSeven! Quiz</span>
+                <img v-if="siteData?.site.logo_url" :src="siteData.site.logo_url" :alt="siteData.site.name" class="auth__logo-img" />
+                <span v-else class="auth__logo-mark"><i class="bi bi-mortarboard-fill"></i></span>
+                <span v-if="!siteData?.site.logo_url">{{ siteData?.site.name ?? 'BroSeven! Quiz' }}</span>
             </div>
 
             <div class="auth__tagline">

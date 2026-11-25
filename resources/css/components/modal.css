@@ -1,0 +1,84 @@
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+    background: rgba(23, 40, 20, 0.5);
+    backdrop-filter: blur(3px);
+    overflow-y: auto;
+}
+
+.modal__dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-height: calc(100vh - 32px);
+    background: var(--color-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+.modal__dialog--sm {
+    max-width: 420px;
+}
+
+.modal__dialog--md {
+    max-width: 560px;
+}
+
+.modal__dialog--lg {
+    max-width: 760px;
+}
+
+.modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.modal__header h3 {
+    font-size: 1.15rem;
+}
+
+.modal__body {
+    padding: var(--space-5);
+    overflow-y: auto;
+}
+
+.modal__footer {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    border-top: 1px solid var(--color-border);
+}
+
+.modal-enter-active,
+.modal-leave-active {
+    transition: opacity 0.2s ease;
+}
+
+.modal-enter-active .modal__dialog,
+.modal-leave-active .modal__dialog {
+    transition: transform 0.2s ease;
+}
+
+.modal-enter-from,
+.modal-leave-to {
+    opacity: 0;
+}
+
+.modal-enter-from .modal__dialog,
+.modal-leave-to .modal__dialog {
+    transform: translateY(16px) scale(0.98);
+}
+
+.confirm__message {
+    color: var(--color-text-muted);
+}
