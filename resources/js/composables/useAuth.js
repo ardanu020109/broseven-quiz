@@ -1,0 +1,48 @@
+import { computed, reactive } from 'vue';
+import * as authService from '@/services/authService';
+
+// State bersama (singleton) untuk seluruh aplikasi.
+const state = reactive({
+    user: null,
+    initialized: false,
+});
+
+export function useAuth() {
+    const user = computed(() => state.user);
+    const isAuthenticated = computed(() => state.user !== null);
+    const role = computed(() => state.user?.role ?? null);
+
+    // Cek sesi ke server sekali saat aplikasi dibuka.
+    async function init() {
+        if (state.initialized) {
+            return;
+        }
+
+        try {
+            state.user = await authService.me();
+        } catch {
+            state.user = null;
+        } finally {
+            state.initialized = true;
+        }
+    }
+
+    async function login(credentials) {
+        state.user = await authService.login(credentials);
+        return state.user;
+    }
+
+    async function logout() {
+        try {
+            await authService.logout();
+        } finally {
+            state.user = null;
+        }
+    }
+
+    function clear() {
+        state.user = null;
+    }
+
+    return { user, isAuthenticated, role, init, login, logout, clear };
+}

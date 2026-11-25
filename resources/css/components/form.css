@@ -1,0 +1,94 @@
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-group > i:first-child {
+    position: absolute;
+    left: 14px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-group .form-control {
+    padding-left: 42px;
+}
+
+.input-group--toggle .form-control {
+    padding-right: 48px;
+}
+
+.form-control::placeholder {
+    color: #9db3ab;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px var(--color-primary-soft);
+}
+
+.form-control--error {
+    border-color: var(--color-danger);
+}
+
+.form-control--error:focus {
+    box-shadow: 0 0 0 4px #fde8e8;
+}
+
+.input-group__toggle {
+    position: absolute;
+    right: 6px;
+    padding: 8px 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.input-group__toggle:hover {
+    color: var(--color-primary-dark);
+    background: var(--color-primary-soft);
+}
+
+.form-error {
+    color: var(--color-danger);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.form-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+
+.form-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+}
