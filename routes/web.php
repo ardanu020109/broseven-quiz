@@ -12,6 +12,9 @@ use App\Http\Controllers\Api\Superadmin\TeacherController;
 use App\Http\Controllers\Api\Superadmin\WebsiteSettingController;
 use App\Http\Controllers\Api\Superadmin\WorkProcedureController;
 use App\Http\Controllers\Api\SystemController;
+use App\Http\Controllers\Api\Teacher\QuestionCategoryController;
+use App\Http\Controllers\Api\Teacher\QuestionController;
+use App\Http\Controllers\Api\Teacher\QuestionPackageController;
 use App\Http\Controllers\Api\Teacher\DashboardController as TeacherDashboardController;
 use App\Http\Controllers\Api\Teacher\StudentController as TeacherStudentController;
 use App\Http\Controllers\SpaController;
@@ -122,6 +125,27 @@ Route::prefix('api')->group(function () {
             Route::patch('/students/{id}/status', [TeacherStudentController::class, 'status'])->whereNumber('id');
             Route::post('/students/{id}/reset-password', [TeacherStudentController::class, 'resetPassword'])
                 ->whereNumber('id')->middleware('throttle:20,1');
+
+            // Kategori, paket soal, dan soal
+            Route::get('/question-categories', [QuestionCategoryController::class, 'index']);
+            Route::post('/question-categories', [QuestionCategoryController::class, 'store']);
+            Route::delete('/question-categories/{category}', [QuestionCategoryController::class, 'destroy'])->whereNumber('category');
+
+            Route::get('/question-packages', [QuestionPackageController::class, 'index']);
+            Route::post('/question-packages', [QuestionPackageController::class, 'store']);
+            Route::get('/question-packages/{package}', [QuestionPackageController::class, 'show'])->whereNumber('package');
+            Route::put('/question-packages/{package}', [QuestionPackageController::class, 'update'])->whereNumber('package');
+            Route::patch('/question-packages/{package}/status', [QuestionPackageController::class, 'status'])->whereNumber('package');
+            Route::delete('/question-packages/{package}', [QuestionPackageController::class, 'destroy'])->whereNumber('package');
+
+            Route::get('/question-packages/{package}/questions', [QuestionController::class, 'index'])->whereNumber('package');
+            Route::post('/question-packages/{package}/questions', [QuestionController::class, 'store'])
+                ->whereNumber('package')->middleware('throttle:60,1');
+            Route::put('/question-packages/{package}/questions/reorder', [QuestionController::class, 'reorder'])->whereNumber('package');
+            Route::post('/question-packages/{package}/questions/{question}', [QuestionController::class, 'update'])
+                ->whereNumber(['package', 'question'])->middleware('throttle:60,1');
+            Route::delete('/question-packages/{package}/questions/{question}', [QuestionController::class, 'destroy'])
+                ->whereNumber(['package', 'question']);
         });
 
         Route::prefix('student')->middleware('role:student')->group(function () {

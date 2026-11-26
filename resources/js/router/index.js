@@ -74,6 +74,32 @@ const routes = [
                 meta: { title: 'Manajemen Student' },
             },
             {
+                path: 'question-packages',
+                name: 'teacher.packages',
+                component: () => import('@/pages/teacher/QuestionPackagesPage.vue'),
+                meta: { title: 'Paket Soal' },
+            },
+            {
+                path: 'question-packages/:id(\\d+)',
+                name: 'teacher.package',
+                component: () => import('@/pages/teacher/QuestionPackageDetailPage.vue'),
+                props: (route) => ({ id: Number(route.params.id) }),
+                meta: { title: 'Detail Paket Soal' },
+            },
+            {
+                path: 'question-packages',
+                name: 'teacher.packages',
+                component: () => import('@/pages/teacher/QuestionPackagesPage.vue'),
+                meta: { title: 'Paket Soal' },
+            },
+            {
+                path: 'question-packages/:id(\\d+)',
+                name: 'teacher.package',
+                component: () => import('@/pages/teacher/QuestionPackageDetailPage.vue'),
+                props: (route) => ({ id: Number(route.params.id) }),
+                meta: { title: 'Detail Paket Soal' },
+            },
+            {
                 path: 'account',
                 name: 'teacher.account',
                 component: () => import('@/pages/shared/AccountSettingsPage.vue'),

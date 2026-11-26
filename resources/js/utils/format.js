@@ -7,13 +7,39 @@ const dateTime = new Intl.DateTimeFormat('id-ID', {
 });
 const dateOnly = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeZone: TIMEZONE });
 const weekday = new Intl.DateTimeFormat('id-ID', { weekday: 'short', timeZone: TIMEZONE });
+const inputParts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: TIMEZONE,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+});
+const numberFormat = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
 
 export const formatDateTime = (iso) => (iso ? dateTime.format(new Date(iso)) : '-');
 
 export const formatDate = (iso) => (iso ? dateOnly.format(new Date(iso)) : '-');
 
+export const formatNumber = (value) => numberFormat.format(Number(value ?? 0));
+
 // date: 'YYYY-MM-DD' (tanggal menurut zona waktu tampilan)
 export const formatWeekday = (date) => weekday.format(new Date(`${date}T12:00:00+08:00`));
+
+// ISO (UTC) -> nilai <input type="datetime-local"> dalam WITA
+export function toLocalInput(iso) {
+    if (!iso) {
+        return '';
+    }
+
+    const parts = Object.fromEntries(inputParts.formatToParts(new Date(iso)).map((p) => [p.type, p.value]));
+
+    return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}`;
+}
+
+// nilai <input type="datetime-local"> (WITA, UTC+8) -> string dengan offset untuk dikirim ke server
+export const fromLocalInput = (value) => (value ? `${value}:00+08:00` : null);
 
 export function timeAgo(iso) {
     if (!iso) {

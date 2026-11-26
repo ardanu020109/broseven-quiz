@@ -9,6 +9,8 @@ export const menusByRole = {
     ],
     teacher: [
         { label: 'Dashboard', icon: 'speedometer2', to: '/teacher', exact: true },
+        { label: 'Paket Soal', icon: 'journal-text', to: '/teacher/question-packages' },
+        { label: 'Paket Soal', icon: 'journal-text', to: '/teacher/question-packages' },
         { label: 'Manajemen Student', icon: 'mortarboard', to: '/teacher/students' },
         { label: 'Pengaturan Akun', icon: 'person-gear', to: '/teacher/account' },
     ],

@@ -13,6 +13,11 @@ const icons = {
     'profile.password_changed': 'shield-lock',
     'profile.photo_updated': 'image',
     'profile.photo_deleted': 'image',
+    'package.created': 'journal-plus',
+    'package.updated': 'journal-check',
+    'package.activated': 'toggle-on',
+    'package.deactivated': 'toggle-off',
+    'package.deleted': 'journal-x',
 };
 
 export const activityIcon = (action) => icons[action] ?? 'activity';
