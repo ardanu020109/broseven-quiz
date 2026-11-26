@@ -25,8 +25,20 @@ const routes = [
             {
                 path: '',
                 name: 'superadmin.dashboard',
-                component: DashboardPlaceholder,
+                component: () => import('@/pages/superadmin/DashboardPage.vue'),
                 meta: { title: 'Dashboard Superadmin' },
+            },
+            {
+                path: 'teachers',
+                name: 'superadmin.teachers',
+                component: () => import('@/pages/superadmin/TeachersPage.vue'),
+                meta: { title: 'Manajemen Teacher' },
+            },
+            {
+                path: 'students',
+                name: 'superadmin.students',
+                component: () => import('@/pages/superadmin/StudentsPage.vue'),
+                meta: { title: 'Manajemen Student' },
             },
             {
                 path: 'website',
@@ -34,15 +46,40 @@ const routes = [
                 component: () => import('@/pages/superadmin/website/WebsiteSettingsPage.vue'),
                 meta: { title: 'Pengaturan Website' },
             },
+            {
+                path: 'account',
+                name: 'superadmin.account',
+                component: () => import('@/pages/shared/AccountSettingsPage.vue'),
+                meta: { title: 'Pengaturan Akun' },
+            },
         ],
     },
 
     // ---------------- Teacher & Student (layout dibuat di fase berikutnya) ----------------
     {
         path: '/teacher',
-        name: 'teacher.dashboard',
-        component: DashboardPlaceholder,
-        meta: { requiresAuth: true, roles: ['teacher'], title: 'Dashboard Teacher' },
+        component: () => import('@/layouts/DashboardLayout.vue'),
+        meta: { requiresAuth: true, roles: ['teacher'] },
+        children: [
+            {
+                path: '',
+                name: 'teacher.dashboard',
+                component: () => import('@/pages/teacher/DashboardPage.vue'),
+                meta: { title: 'Dashboard Teacher' },
+            },
+            {
+                path: 'students',
+                name: 'teacher.students',
+                component: () => import('@/pages/teacher/StudentsPage.vue'),
+                meta: { title: 'Manajemen Student' },
+            },
+            {
+                path: 'account',
+                name: 'teacher.account',
+                component: () => import('@/pages/shared/AccountSettingsPage.vue'),
+                meta: { title: 'Pengaturan Akun' },
+            },
+        ],
     },
     {
         path: '/student',

@@ -40,9 +40,14 @@ export function useAuth() {
         }
     }
 
+    // Perbarui data user setelah profil/foto diubah.
+    function setUser(updated) {
+        state.user = updated;
+    }
+
     function clear() {
         state.user = null;
     }
 
-    return { user, isAuthenticated, role, init, login, logout, clear };
+    return { user, isAuthenticated, role, init, login, logout, setUser, clear };
 }

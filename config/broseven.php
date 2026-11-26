@@ -16,4 +16,19 @@ return [
         'password' => env('SUPERADMIN_PASSWORD'),
     ],
 
+    // Zona waktu untuk pengelompokan statistik harian (database tetap UTC).
+    'display_timezone' => env('DISPLAY_TIMEZONE', 'Asia/Makassar'),
+
+    // Batas jumlah baris data per import Excel.
+    'import_max_rows' => 300,
+
+    // Lama kredensial awal dapat diunduh (menit).
+    'credentials_ttl_minutes' => 15,
+
+    // Password awal bila password tidak diisi (sesuai spesifikasi).
+    'default_passwords' => [
+        'teacher' => 'teacher12345',
+        'student' => 'student12345',
+    ],
+
 ];

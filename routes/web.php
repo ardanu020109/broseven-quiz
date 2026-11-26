@@ -1,11 +1,19 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CredentialController;
+use App\Http\Controllers\Api\NotificationController;
+use App\Http\Controllers\Api\ProfileController;
 use App\Http\Controllers\Api\PublicLandingController;
+use App\Http\Controllers\Api\Superadmin\DashboardController;
 use App\Http\Controllers\Api\Superadmin\FaqController;
+use App\Http\Controllers\Api\Superadmin\StudentController;
+use App\Http\Controllers\Api\Superadmin\TeacherController;
 use App\Http\Controllers\Api\Superadmin\WebsiteSettingController;
 use App\Http\Controllers\Api\Superadmin\WorkProcedureController;
 use App\Http\Controllers\Api\SystemController;
+use App\Http\Controllers\Api\Teacher\DashboardController as TeacherDashboardController;
+use App\Http\Controllers\Api\Teacher\StudentController as TeacherStudentController;
 use App\Http\Controllers\SpaController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,11 +30,33 @@ Route::prefix('api')->group(function () {
         Route::get('/auth/me', [AuthController::class, 'me']);
         Route::post('/auth/logout', [AuthController::class, 'logout']);
 
+        // ---------------- Semua role: akun sendiri & notifikasi ----------------
+        Route::get('/notifications', [NotificationController::class, 'index']);
+
+        Route::prefix('account')->group(function () {
+            Route::put('/profile', [ProfileController::class, 'update']);
+            Route::put('/password', [ProfileController::class, 'updatePassword'])->middleware('throttle:10,1');
+            Route::post('/photo', [ProfileController::class, 'updatePhoto'])->middleware('throttle:20,1');
+            Route::delete('/photo', [ProfileController::class, 'destroyPhoto']);
+        });
+
+        // ---------------- Kredensial awal (sekali unduh) ----------------
+        Route::middleware('role:superadmin,teacher')->group(function () {
+            Route::get('/credentials/{token}/download', [CredentialController::class, 'download'])
+                ->where('token', '[A-Za-z0-9]{40}')
+                ->middleware('throttle:20,1');
+            Route::delete('/credentials/{token}', [CredentialController::class, 'discard'])
+                ->where('token', '[A-Za-z0-9]{40}');
+        });
+
         // ---------------- Superadmin ----------------
         Route::prefix('superadmin')->middleware('role:superadmin')->group(function () {
             // SEMENTARA (hapus sebelum deployment)
             Route::get('/ping', [SystemController::class, 'rolePing']);
 
+            Route::get('/dashboard', DashboardController::class);
+
+            // Pengaturan website
             Route::get('/website-settings', [WebsiteSettingController::class, 'show']);
             Route::post('/website-settings', [WebsiteSettingController::class, 'update'])
                 ->middleware('throttle:30,1');
@@ -42,11 +72,56 @@ Route::prefix('api')->group(function () {
             Route::put('/work-procedures/reorder', [WorkProcedureController::class, 'reorder']);
             Route::put('/work-procedures/{workProcedure}', [WorkProcedureController::class, 'update'])->whereNumber('workProcedure');
             Route::delete('/work-procedures/{workProcedure}', [WorkProcedureController::class, 'destroy'])->whereNumber('workProcedure');
+
+            // Manajemen teacher
+            Route::get('/teachers', [TeacherController::class, 'index']);
+            Route::post('/teachers', [TeacherController::class, 'store']);
+            Route::get('/teachers/options', [TeacherController::class, 'options']);
+            Route::get('/teachers/export', [TeacherController::class, 'export'])->middleware('throttle:20,1');
+            Route::get('/teachers/import/template', [TeacherController::class, 'importTemplate']);
+            Route::post('/teachers/import/preview', [TeacherController::class, 'importPreview'])->middleware('throttle:20,1');
+            Route::post('/teachers/import', [TeacherController::class, 'import'])->middleware('throttle:10,1');
+            Route::get('/teachers/{id}', [TeacherController::class, 'show'])->whereNumber('id');
+            Route::put('/teachers/{id}', [TeacherController::class, 'update'])->whereNumber('id');
+            Route::patch('/teachers/{id}/status', [TeacherController::class, 'status'])->whereNumber('id');
+            Route::post('/teachers/{id}/reset-password', [TeacherController::class, 'resetPassword'])
+                ->whereNumber('id')->middleware('throttle:20,1');
+            Route::delete('/teachers/{id}', [TeacherController::class, 'destroy'])->whereNumber('id');
+
+            // Manajemen student
+            Route::get('/students', [StudentController::class, 'index']);
+            Route::post('/students', [StudentController::class, 'store']);
+            Route::get('/students/export', [StudentController::class, 'export'])->middleware('throttle:20,1');
+            Route::get('/students/import/template', [StudentController::class, 'importTemplate']);
+            Route::post('/students/import/preview', [StudentController::class, 'importPreview'])->middleware('throttle:20,1');
+            Route::post('/students/import', [StudentController::class, 'import'])->middleware('throttle:10,1');
+            Route::post('/students/assign-teacher', [StudentController::class, 'assignTeacher']);
+            Route::get('/students/{id}', [StudentController::class, 'show'])->whereNumber('id');
+            Route::put('/students/{id}', [StudentController::class, 'update'])->whereNumber('id');
+            Route::patch('/students/{id}/status', [StudentController::class, 'status'])->whereNumber('id');
+            Route::post('/students/{id}/reset-password', [StudentController::class, 'resetPassword'])
+                ->whereNumber('id')->middleware('throttle:20,1');
+            Route::delete('/students/{id}', [StudentController::class, 'destroy'])->whereNumber('id');
         });
 
         // SEMENTARA: endpoint uji pembatasan role (hapus sebelum deployment)
         Route::prefix('teacher')->middleware('role:teacher')->group(function () {
+            // SEMENTARA (hapus sebelum deployment)
             Route::get('/ping', [SystemController::class, 'rolePing']);
+
+            Route::get('/dashboard', TeacherDashboardController::class);
+
+            Route::get('/students', [TeacherStudentController::class, 'index']);
+            Route::post('/students', [TeacherStudentController::class, 'store']);
+            Route::get('/students/export', [TeacherStudentController::class, 'export'])->middleware('throttle:20,1');
+            Route::get('/students/import/template', [TeacherStudentController::class, 'importTemplate']);
+            Route::post('/students/import/preview', [TeacherStudentController::class, 'importPreview'])->middleware('throttle:20,1');
+            Route::post('/students/import', [TeacherStudentController::class, 'import'])->middleware('throttle:10,1');
+            Route::get('/students/{id}', [TeacherStudentController::class, 'show'])->whereNumber('id');
+            Route::put('/students/{id}', [TeacherStudentController::class, 'update'])->whereNumber('id');
+            Route::patch('/students/{id}/status', [TeacherStudentController::class, 'status'])->whereNumber('id');
+            Route::post('/students/{id}/reset-password', [TeacherStudentController::class, 'resetPassword'])
+                ->whereNumber('id')->middleware('throttle:20,1');
         });
 
         Route::prefix('student')->middleware('role:student')->group(function () {

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserRole;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -43,6 +44,37 @@ class User extends Authenticatable
         ];
     }
 
+    // ---------------- Scope ----------------
+
+    public function scopeTeachers(Builder $query): Builder
+    {
+        return $query->where('role', UserRole::Teacher->value);
+    }
+
+    public function scopeStudents(Builder $query): Builder
+    {
+        return $query->where('role', UserRole::Student->value);
+    }
+
+    public function scopeSearch(Builder $query, mixed $term): Builder
+    {
+        $term = is_string($term) ? trim($term) : '';
+
+        if ($term === '') {
+            return $query;
+        }
+
+        $like = '%'.addcslashes(mb_substr($term, 0, 100), '\\%_').'%';
+
+        return $query->where(function (Builder $inner) use ($like) {
+            $inner->where('name', 'like', $like)
+                ->orWhere('username', 'like', $like)
+                ->orWhere('email', 'like', $like);
+        });
+    }
+
+    // ---------------- Relasi ----------------
+
     public function teacher(): BelongsTo
     {
         return $this->belongsTo(self::class, 'teacher_id');
@@ -52,6 +84,8 @@ class User extends Authenticatable
     {
         return $this->hasMany(self::class, 'teacher_id');
     }
+
+    // ---------------- Helper ----------------
 
     public function hasRole(UserRole ...$roles): bool
     {

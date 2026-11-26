@@ -2,6 +2,9 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import { useAuth } from '@/composables/useAuth';
+import { accountPaths } from '@/config/navigation';
+import { initials } from '@/utils/format';
+import NotificationBell from './NotificationBell.vue';
 
 defineEmits(['toggle-sidebar']);
 
@@ -11,14 +14,8 @@ const { user, logout } = useAuth();
 const open = ref(false);
 const root = ref(null);
 
-const initials = computed(() =>
-    (user.value?.name ?? '?')
-        .split(' ')
-        .filter(Boolean)
-        .slice(0, 2)
-        .map((word) => word[0].toUpperCase())
-        .join('')
-);
+const userInitials = computed(() => initials(user.value?.name));
+const accountPath = computed(() => accountPaths[user.value?.role] ?? null);
 
 function onDocumentClick(event) {
     if (root.value && !root.value.contains(event.target)) {
@@ -59,17 +56,13 @@ async function handleLogout() {
         </div>
 
         <div class="topbar__right">
+            <NotificationBell />
+
             <div ref="root" class="profile">
-                <button
-                    type="button"
-                    class="profile__button"
-                    :aria-expanded="open"
-                    aria-haspopup="menu"
-                    @click="open = !open"
-                >
+                <button type="button" class="profile__button" :aria-expanded="open" aria-haspopup="menu" @click="open = !open">
                     <span class="avatar">
                         <img v-if="user?.profile_photo_url" :src="user.profile_photo_url" :alt="user.name" />
-                        <template v-else>{{ initials }}</template>
+                        <template v-else>{{ userInitials }}</template>
                     </span>
                     <span class="profile__name">{{ user?.name }}</span>
                     <i class="bi bi-chevron-down"></i>
@@ -81,6 +74,9 @@ async function handleLogout() {
                         <small>@{{ user?.username }} · {{ user?.role_label }}</small>
                     </div>
 
+                    <RouterLink v-if="accountPath" :to="accountPath" class="profile__item" role="menuitem" @click="open = false">
+                        <i class="bi bi-person-gear"></i> Pengaturan akun
+                    </RouterLink>
                     <RouterLink to="/" class="profile__item" role="menuitem" @click="open = false">
                         <i class="bi bi-house"></i> Lihat website
                     </RouterLink>

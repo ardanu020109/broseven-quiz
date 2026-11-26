@@ -1,6 +1,7 @@
 @import './base/variables.css';
 @import './base/theme-scope.css';
 @import './base/reset.css';
+@import './base/scrollbar.css';
 @import './base/typography.css';
 @import './components/button.css';
 @import './components/form.css';
@@ -8,6 +9,8 @@
 @import './components/modal.css';
 @import './components/toast.css';
 @import './components/admin-ui.css';
+@import './components/table.css';
+@import './components/single-select.css';
 @import './layouts/public.css';
 @import './layouts/dashboard.css';
 @import './pages/landing.css';
@@ -15,3 +18,5 @@
 @import './pages/login.css';
 @import './pages/dashboard-placeholder.css';
 @import './pages/website-settings.css';
+@import './pages/admin-dashboard.css';
+@import './pages/accounts.css';
