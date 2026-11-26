@@ -1,0 +1,270 @@
+/* ---------- Sel akun ---------- */
+.account-cell {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.account-cell strong {
+    display: block;
+    line-height: 1.25;
+}
+
+.account-cell small {
+    color: var(--color-text-muted);
+}
+
+.avatar--sm {
+    width: 38px;
+    height: 38px;
+}
+
+.avatar--lg {
+    width: 96px;
+    height: 96px;
+    font-size: 1.8rem;
+}
+
+.badge--success {
+    background: #e3f6ec;
+    color: var(--color-success);
+}
+
+.badge--danger {
+    background: #fde8e8;
+    color: var(--color-secondary-dark);
+}
+
+.muted {
+    color: var(--color-text-muted);
+}
+
+.cell-sub {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+/* ---------- Kredensial ---------- */
+.notice {
+    display: flex;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid #f0d58a;
+    border-radius: var(--radius-md);
+    background: #fff8e1;
+    color: #7a5a00;
+    font-size: 0.92rem;
+}
+
+.notice i {
+    margin-top: 2px;
+    font-size: 1.1rem;
+}
+
+.notice--info {
+    border-color: var(--color-border);
+    background: var(--color-primary-soft);
+    color: var(--color-dark);
+}
+
+.mini-table-wrap {
+    max-height: 320px;
+    overflow: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.mini-table th,
+.mini-table td {
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.mini-table thead th {
+    position: sticky;
+    top: 0;
+    background: var(--color-primary-soft);
+    font-size: 0.76rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.mini-table tbody tr + tr td {
+    border-top: 1px solid var(--color-border);
+}
+
+.mini-table code {
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--color-primary-soft);
+    font-family: ui-monospace, Consolas, monospace;
+}
+
+.mini-table tr.is-error td {
+    background: #fff5f5;
+}
+
+.error-list {
+    margin: 0;
+    padding-left: 16px;
+    list-style: disc;
+    color: var(--color-secondary-dark);
+    font-size: 0.82rem;
+}
+
+/* ---------- Import ---------- */
+.drop-zone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-6) var(--space-4);
+    border: 2px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-bg);
+    text-align: center;
+}
+
+.drop-zone > i {
+    color: var(--color-primary);
+    font-size: 2rem;
+}
+
+.drop-zone input[type='file'] {
+    display: none;
+}
+
+.chip-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+}
+
+.import-step {
+    display: grid;
+    gap: var(--space-4);
+}
+
+/* ---------- Detail ---------- */
+.detail-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.detail-head h3 {
+    margin-bottom: 2px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+.detail-item {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+}
+
+.detail-item small {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.detail-item strong {
+    word-break: break-word;
+}
+
+.detail-section-title {
+    margin: var(--space-4) 0 var(--space-2);
+    font-size: 1rem;
+}
+
+.radio-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.radio-card input {
+    margin-top: 4px;
+    accent-color: var(--color-primary);
+}
+
+.radio-card.is-selected {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+}
+
+.stack {
+    display: grid;
+    gap: var(--space-3);
+}
+
+/* ---------- Pengaturan akun ---------- */
+.settings-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--space-4);
+    align-items: start;
+}
+
+.profile-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    text-align: center;
+}
+
+.profile-card__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-2);
+}
+
+.profile-card input[type='file'] {
+    display: none;
+}
+
+.settings-stack {
+    display: grid;
+    gap: var(--space-4);
+}
+
+@media (max-width: 900px) {
+    .settings-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,297 @@
+/* ---------- Kartu statistik ---------- */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-5);
+}
+
+.stat-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.stat-card__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 52px;
+    height: 52px;
+    border-radius: var(--radius-md);
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+    font-size: 1.5rem;
+}
+
+.stat-card__label {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.stat-card__value {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--color-dark);
+}
+
+.stat-card__hint {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+}
+
+.stat-card--secondary .stat-card__icon {
+    background: color-mix(in srgb, var(--color-secondary) 14%, #fff);
+    color: var(--color-secondary-dark);
+}
+
+.stat-card--accent .stat-card__icon {
+    background: var(--color-accent);
+    color: var(--color-dark);
+}
+
+.stat-card--dark .stat-card__icon {
+    background: var(--color-dark);
+    color: var(--color-accent);
+}
+
+/* ---------- Layout dashboard ---------- */
+.dash-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.dash-alert {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid #f0d58a;
+    border-radius: var(--radius-md);
+    background: #fff8e1;
+    color: #7a5a00;
+    font-weight: 600;
+}
+
+/* ---------- Progress ---------- */
+.progress-list {
+    display: grid;
+    gap: var(--space-5);
+}
+
+.progress__head {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-bottom: var(--space-2);
+    font-weight: 700;
+}
+
+.progress__head small {
+    color: var(--color-text-muted);
+    font-weight: 600;
+}
+
+.progress__track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: #e6eeeb;
+}
+
+.progress__bar {
+    height: 100%;
+    width: var(--w, 0%);
+    border-radius: var(--radius-full);
+    background: linear-gradient(90deg, var(--color-primary), var(--color-primary-dark));
+    transition: width 0.6s ease;
+}
+
+.progress__bar--secondary {
+    background: linear-gradient(90deg, var(--color-secondary), var(--color-secondary-dark));
+}
+
+/* ---------- Grafik batang ---------- */
+.bar-chart {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    align-items: end;
+    gap: var(--space-3);
+    height: 190px;
+}
+
+.bar-chart__col {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+}
+
+.bar-chart__value {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--color-dark);
+}
+
+.bar-chart__bar {
+    width: 100%;
+    max-width: 44px;
+    height: var(--h, 4%);
+    min-height: 4px;
+    border-radius: 8px 8px 4px 4px;
+    background: linear-gradient(180deg, var(--color-primary), var(--color-primary-dark));
+    transition: height 0.6s ease;
+}
+
+.bar-chart__col--today .bar-chart__bar {
+    background: linear-gradient(180deg, var(--color-secondary), var(--color-secondary-dark));
+}
+
+.bar-chart__label {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+/* ---------- Aktivitas ---------- */
+.activity-list {
+    display: grid;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+}
+
+.activity-item + .activity-item {
+    border-top: 1px solid var(--color-border);
+}
+
+.activity-item__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+}
+
+.activity-item__text {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.92rem;
+}
+
+.activity-item__meta {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+}
+
+/* ---------- Notifikasi ---------- */
+.notif {
+    position: relative;
+}
+
+.notif__button {
+    position: relative;
+    width: 42px;
+    height: 42px;
+    border: 1.5px solid var(--color-border);
+    border-radius: 50%;
+    font-size: 1.1rem;
+    background: var(--color-white);
+}
+
+.notif__badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    display: grid;
+    place-items: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: var(--radius-full);
+    background: var(--color-secondary);
+    color: var(--color-white);
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.notif__panel {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    z-index: 70;
+    width: 340px;
+    max-width: calc(100vw - 24px);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-lg);
+}
+
+.notif__head {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 800;
+}
+
+.notif__body {
+    max-height: 360px;
+    padding: 0 var(--space-4);
+    overflow-y: auto;
+}
+
+.notif__empty {
+    padding: var(--space-6) var(--space-4);
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+@media (max-width: 1100px) {
+    .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dash-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bar-chart {
+        gap: var(--space-2);
+    }
+}

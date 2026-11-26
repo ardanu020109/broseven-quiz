@@ -1,0 +1,73 @@
+:root {
+    --scrollbar-thumb: color-mix(in srgb, var(--color-primary) 55%, transparent);
+    --scrollbar-thumb-idle: color-mix(in srgb, var(--color-primary) 26%, transparent);
+    --scrollbar-thumb-hover: color-mix(in srgb, var(--color-primary) 85%, transparent);
+}
+
+/* Chrome, Edge, Safari: scrollbar tipis, bulat, melayang */
+@supports selector(::-webkit-scrollbar) {
+    *::-webkit-scrollbar {
+        width: 12px;
+        height: 12px;
+    }
+
+    *::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    *::-webkit-scrollbar-thumb {
+        min-height: 40px;
+        min-width: 40px;
+        border: 3px solid transparent;
+        border-radius: 999px;
+        background-color: var(--scrollbar-thumb-idle);
+        background-clip: padding-box;
+        transition: background-color 0.2s ease;
+    }
+
+    *:hover::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbar-thumb);
+        background-clip: padding-box;
+    }
+
+    *::-webkit-scrollbar-thumb:hover {
+        background-color: var(--scrollbar-thumb-hover);
+        background-clip: padding-box;
+    }
+
+    *::-webkit-scrollbar-thumb:active {
+        background-color: var(--color-primary);
+        background-clip: padding-box;
+    }
+
+    *::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+}
+
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) transparent;
+    }
+}
+
+/* Scroll di dalam kontainer tidak menggeser halaman di belakangnya */
+.modal__body,
+.sidebar__nav,
+.notif__body,
+.mini-table-wrap,
+.sselect__list,
+.preview__scroll {
+    overscroll-behavior: contain;
+}
+
+/* Utilitas: sembunyikan scrollbar tanpa mematikan scroll */
+.scrollbar-hidden {
+    scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+}
