@@ -18,6 +18,11 @@ const icons = {
     'package.activated': 'toggle-on',
     'package.deactivated': 'toggle-off',
     'package.deleted': 'journal-x',
+    'assignment.created': 'send',
+    'assignment.updated': 'calendar-check',
+    'assignment.deleted': 'send-x',
+    'assignment.students_added': 'person-plus',
+    'assignment.student_cancelled': 'person-dash',
 };
 
 export const activityIcon = (action) => icons[action] ?? 'activity';

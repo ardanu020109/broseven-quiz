@@ -56,6 +56,12 @@ class QuestionPackageService
 
     public function delete(QuestionPackage $package): void
     {
+        if (\App\Models\Assignment::query()->where('question_package_id', $package->id)->exists()) {
+            throw ValidationException::withMessages([
+                'package' => ['Paket soal sudah diberikan kepada student (assignment) sehingga tidak dapat dihapus. Nonaktifkan paket jika tidak ingin dipakai lagi.'],
+            ]);
+        }
+
         $package->delete();
 
         ActivityLogger::record('package.deleted', "Menghapus paket soal \"{$package->title}\".", $package);

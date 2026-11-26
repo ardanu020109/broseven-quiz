@@ -172,7 +172,14 @@ async function submit() {
                 <textarea id="q_body" v-model="form.body" class="form-control" :class="{ 'form-control--error': errors.body }" maxlength="5000" rows="4"></textarea>
             </FormField>
 
-            <ImageUploadField :draft="image" label="Gambar soal (opsional)" hint="PNG, JPG, atau WebP, maksimal 2 MB." :error="errors.image?.[0]" />
+            <ImageUploadField
+                :draft="image"
+                label="Gambar soal (opsional)"
+                hint="PNG, JPG, atau WebP, maksimal 2 MB."
+                pending-text="Gambar baru dipilih. Akan tersimpan saat Anda menekan tombol Simpan."
+                removed-text="Gambar akan dihapus saat Anda menekan tombol Simpan."
+                :error="errors.image?.[0]"
+            />
 
             <!-- Pilihan ganda -->
             <div v-if="form.type === 'multiple_choice'" class="stack">

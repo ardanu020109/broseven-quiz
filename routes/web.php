@@ -12,6 +12,7 @@ use App\Http\Controllers\Api\Superadmin\TeacherController;
 use App\Http\Controllers\Api\Superadmin\WebsiteSettingController;
 use App\Http\Controllers\Api\Superadmin\WorkProcedureController;
 use App\Http\Controllers\Api\SystemController;
+use App\Http\Controllers\Api\Teacher\AssignmentController;
 use App\Http\Controllers\Api\Teacher\QuestionCategoryController;
 use App\Http\Controllers\Api\Teacher\QuestionController;
 use App\Http\Controllers\Api\Teacher\QuestionPackageController;
@@ -146,6 +147,22 @@ Route::prefix('api')->group(function () {
                 ->whereNumber(['package', 'question'])->middleware('throttle:60,1');
             Route::delete('/question-packages/{package}/questions/{question}', [QuestionController::class, 'destroy'])
                 ->whereNumber(['package', 'question']);
+
+            // Assignment
+            Route::get('/assignment-options/packages', [AssignmentController::class, 'packageOptions']);
+            Route::get('/assignment-options/students', [AssignmentController::class, 'studentOptions']);
+
+            Route::get('/assignments', [AssignmentController::class, 'index']);
+            Route::post('/assignments', [AssignmentController::class, 'store'])->middleware('throttle:30,1');
+            Route::get('/assignments/{id}', [AssignmentController::class, 'show'])->whereNumber('id');
+            Route::put('/assignments/{id}', [AssignmentController::class, 'update'])->whereNumber('id');
+            Route::delete('/assignments/{id}', [AssignmentController::class, 'destroy'])->whereNumber('id');
+
+            Route::get('/assignments/{id}/students', [AssignmentController::class, 'students'])->whereNumber('id');
+            Route::post('/assignments/{id}/students', [AssignmentController::class, 'addStudents'])
+                ->whereNumber('id')->middleware('throttle:30,1');
+            Route::delete('/assignments/{id}/students/{row}', [AssignmentController::class, 'cancelStudent'])
+                ->whereNumber(['id', 'row']);
         });
 
         Route::prefix('student')->middleware('role:student')->group(function () {

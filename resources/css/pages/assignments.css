@@ -1,0 +1,145 @@
+/* ---------- Pemilih student ---------- */
+.picker {
+    display: grid;
+    gap: var(--space-3);
+}
+
+.picker__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.picker__bar .search-input {
+    flex: 1 1 200px;
+    max-width: none;
+}
+
+.picker__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.picker__list {
+    max-height: 300px;
+    margin: 0;
+    padding: var(--space-1);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+}
+
+.picker__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+}
+
+.picker__item:hover:not(.is-disabled) {
+    background: var(--color-primary-soft);
+}
+
+.picker__item.is-selected {
+    background: color-mix(in srgb, var(--color-accent) 40%, #fff);
+}
+
+.picker__item.is-disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.picker__item input[type='checkbox'] {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--color-primary);
+}
+
+.picker__name {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.25;
+}
+
+.picker__name small {
+    display: block;
+    color: var(--color-text-muted);
+}
+
+.picker__state {
+    padding: var(--space-5);
+    text-align: center;
+    list-style: none;
+}
+
+.picker__count {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+/* ---------- Daftar assignment ---------- */
+.schedule-cell {
+    display: grid;
+    gap: 2px;
+    font-size: 0.88rem;
+}
+
+.schedule-cell small {
+    color: var(--color-text-muted);
+}
+
+.progress-mini {
+    display: grid;
+    gap: 4px;
+    min-width: 150px;
+}
+
+.progress-mini small {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+.title-link {
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+.title-link:hover {
+    color: var(--color-primary-dark);
+}
+
+/* ---------- Detail assignment ---------- */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-3);
+}
+
+.info-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+@media (max-width: 1100px) {
+    .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+}

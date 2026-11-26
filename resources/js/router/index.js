@@ -100,6 +100,19 @@ const routes = [
                 meta: { title: 'Detail Paket Soal' },
             },
             {
+                path: 'assignments',
+                name: 'teacher.assignments',
+                component: () => import('@/pages/teacher/AssignmentsPage.vue'),
+                meta: { title: 'Assignment' },
+            },
+            {
+                path: 'assignments/:id(\\d+)',
+                name: 'teacher.assignment',
+                component: () => import('@/pages/teacher/AssignmentDetailPage.vue'),
+                props: (route) => ({ id: Number(route.params.id) }),
+                meta: { title: 'Detail Assignment' },
+            },
+            {
                 path: 'account',
                 name: 'teacher.account',
                 component: () => import('@/pages/shared/AccountSettingsPage.vue'),
