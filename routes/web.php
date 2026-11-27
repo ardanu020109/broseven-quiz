@@ -17,6 +17,7 @@ use App\Http\Controllers\Api\Student\ExamController as StudentExamController;
 use App\Http\Controllers\Api\SystemController;
 use App\Http\Controllers\Api\Teacher\AssignmentController;
 use App\Http\Controllers\Api\Teacher\QuestionCategoryController;
+use App\Http\Controllers\Api\Teacher\ResultController;
 use App\Http\Controllers\Api\Teacher\QuestionController;
 use App\Http\Controllers\Api\Teacher\QuestionPackageController;
 use App\Http\Controllers\Api\Teacher\DashboardController as TeacherDashboardController;
@@ -166,6 +167,18 @@ Route::prefix('api')->group(function () {
                 ->whereNumber('id')->middleware('throttle:30,1');
             Route::delete('/assignments/{id}/students/{row}', [AssignmentController::class, 'cancelStudent'])
                 ->whereNumber(['id', 'row']);
+
+            // Pemeriksaan dan ranking
+            Route::get('/results/packages', [ResultController::class, 'packages']);
+            Route::get('/results/packages/{package}', [ResultController::class, 'package'])->whereNumber('package');
+            Route::get('/results/packages/{package}/rows', [ResultController::class, 'rows'])->whereNumber('package');
+            Route::get('/results/packages/{package}/export', [ResultController::class, 'export'])
+                ->whereNumber('package')->middleware('throttle:20,1');
+            Route::get('/results/attempts/{attempt}', [ResultController::class, 'attempt'])->whereNumber('attempt');
+            Route::put('/results/attempts/{attempt}/answers/{question}/review', [ResultController::class, 'review'])
+                ->whereNumber(['attempt', 'question'])->middleware('throttle:120,1');
+            Route::delete('/results/attempts/{attempt}/answers/{question}/review', [ResultController::class, 'resetReview'])
+                ->whereNumber(['attempt', 'question'])->middleware('throttle:120,1');
         });
 
         Route::prefix('student')->middleware('role:student')->group(function () {

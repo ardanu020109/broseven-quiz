@@ -11,6 +11,7 @@ export const menusByRole = {
         { label: 'Dashboard', icon: 'speedometer2', to: '/teacher', exact: true },
         { label: 'Paket Soal', icon: 'journal-text', to: '/teacher/question-packages' },
         { label: 'Assignment', icon: 'send', to: '/teacher/assignments' },
+        { label: 'Pemeriksaan', icon: 'clipboard-check', to: '/teacher/results' },
         { label: 'Manajemen Student', icon: 'mortarboard', to: '/teacher/students' },
         { label: 'Pengaturan Akun', icon: 'person-gear', to: '/teacher/account' },
     ],

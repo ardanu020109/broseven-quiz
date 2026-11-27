@@ -21,6 +21,7 @@ const icons = {
     'assignment.created': 'send',
     'exam.started': 'play-circle',
     'exam.submitted': 'check2-circle',
+    'exam.reviewed': 'clipboard-check',
     'assignment.updated': 'calendar-check',
     'assignment.deleted': 'send-x',
     'assignment.students_added': 'person-plus',

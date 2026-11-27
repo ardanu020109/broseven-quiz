@@ -495,7 +495,13 @@ class ExamService
             ->whereKey($attempt->assignment_student_id)
             ->update(['status' => AssignmentStatus::Completed->value, 'updated_at' => now()]);
 
-        // Fase 10: pemeriksaan otomatis (pilihan ganda dan essay) dipanggil di sini.
+        // Pemeriksaan otomatis (pilihan ganda dan essay). Kegagalan pemeriksaan tidak boleh
+        // membatalkan pengumpulan jawaban: attempt yang belum dinilai diperiksa ulang nanti.
+        try {
+            app(ExamGradingService::class)->grade($attempt);
+        } catch (\Throwable $e) {
+            report($e);
+        }
 
         $attempt->loadMissing('package');
         $student = User::withTrashed()->find($attempt->student_id);

@@ -57,6 +57,11 @@ class QuestionPackage extends Model
         return $this->hasMany(Question::class);
     }
 
+    public function assignmentStudents(): HasMany
+    {
+        return $this->hasMany(\App\Models\AssignmentStudent::class, 'question_package_id');
+    }
+
     public function attempts(): HasMany
     {
         return $this->hasMany(\App\Models\ExamAttempt::class, 'question_package_id');

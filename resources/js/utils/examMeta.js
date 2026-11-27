@@ -21,3 +21,26 @@ export function formatClock(totalSeconds) {
 
     return hours > 0 ? `${pad(hours)}:${pad(minutes)}:${pad(seconds)}` : `${pad(minutes)}:${pad(seconds)}`;
 }
+
+// Durasi (detik) -> teks ringkas, contoh: "12 mnt 30 dtk"
+export function formatDuration(seconds) {
+    if (seconds === null || seconds === undefined) {
+        return '-';
+    }
+
+    const total = Math.max(0, Math.round(seconds));
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const secs = total % 60;
+
+    if (hours) return `${hours} j ${minutes} mnt`;
+    if (minutes) return `${minutes} mnt ${secs} dtk`;
+
+    return `${secs} dtk`;
+}
+
+export const submitReasonLabel = {
+    manual: 'Dikumpulkan student',
+    timeout: 'Waktu habis (otomatis)',
+    expired: 'Dikumpulkan sistem',
+};

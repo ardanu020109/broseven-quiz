@@ -113,6 +113,26 @@ const routes = [
                 meta: { title: 'Detail Assignment' },
             },
             {
+                path: 'results',
+                name: 'teacher.results',
+                component: () => import('@/pages/teacher/ResultPackagesPage.vue'),
+                meta: { title: 'Pemeriksaan' },
+            },
+            {
+                path: 'results/packages/:id(\\d+)',
+                name: 'teacher.results.package',
+                component: () => import('@/pages/teacher/ResultPackageDetailPage.vue'),
+                props: (route) => ({ id: Number(route.params.id) }),
+                meta: { title: 'Hasil Paket Soal' },
+            },
+            {
+                path: 'results/attempts/:id(\\d+)',
+                name: 'teacher.results.attempt',
+                component: () => import('@/pages/teacher/ResultAttemptPage.vue'),
+                props: (route) => ({ id: Number(route.params.id) }),
+                meta: { title: 'Detail Hasil Ujian' },
+            },
+            {
                 path: 'account',
                 name: 'teacher.account',
                 component: () => import('@/pages/shared/AccountSettingsPage.vue'),
