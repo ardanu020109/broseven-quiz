@@ -11,6 +11,9 @@ use App\Http\Controllers\Api\Superadmin\StudentController;
 use App\Http\Controllers\Api\Superadmin\TeacherController;
 use App\Http\Controllers\Api\Superadmin\WebsiteSettingController;
 use App\Http\Controllers\Api\Superadmin\WorkProcedureController;
+use App\Http\Controllers\Api\Student\AssignmentController as StudentAssignmentController;
+use App\Http\Controllers\Api\Student\DashboardController as StudentDashboardController;
+use App\Http\Controllers\Api\Student\ExamController as StudentExamController;
 use App\Http\Controllers\Api\SystemController;
 use App\Http\Controllers\Api\Teacher\AssignmentController;
 use App\Http\Controllers\Api\Teacher\QuestionCategoryController;
@@ -166,7 +169,20 @@ Route::prefix('api')->group(function () {
         });
 
         Route::prefix('student')->middleware('role:student')->group(function () {
+            // SEMENTARA (hapus sebelum deployment)
             Route::get('/ping', [SystemController::class, 'rolePing']);
+
+            Route::get('/dashboard', StudentDashboardController::class);
+
+            Route::get('/assignments', [StudentAssignmentController::class, 'index']);
+            Route::post('/assignments/{id}/start', [StudentAssignmentController::class, 'start'])
+                ->whereNumber('id')->middleware('throttle:20,1');
+
+            Route::get('/exams/{id}', [StudentExamController::class, 'show'])->whereNumber('id');
+            Route::put('/exams/{id}/answers', [StudentExamController::class, 'saveAnswers'])
+                ->whereNumber('id')->middleware('throttle:240,1');
+            Route::post('/exams/{id}/submit', [StudentExamController::class, 'submit'])
+                ->whereNumber('id')->middleware('throttle:20,1');
         });
     });
 });

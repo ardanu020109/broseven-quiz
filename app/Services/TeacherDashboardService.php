@@ -82,6 +82,7 @@ class TeacherDashboardService
             ->join('users', 'users.id', '=', 'exam_attempts.student_id')
             ->where('exam_attempts.teacher_id', $teacher->id)
             ->whereNotNull('exam_attempts.submitted_at')
+            ->whereNotNull('exam_attempts.percentage')
             ->orderByDesc('exam_attempts.percentage')
             ->orderBy('exam_attempts.submitted_at')
             ->first(['users.name', 'exam_attempts.percentage']);

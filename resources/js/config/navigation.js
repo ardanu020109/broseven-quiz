@@ -21,4 +21,11 @@ export const menusByRole = {
 export const accountPaths = {
     superadmin: '/superadmin/account',
     teacher: '/teacher/account',
+    student: '/student/account',
 };
+
+// Navigasi atas untuk layout Student.
+export const studentNav = [
+    { label: 'Dashboard', icon: 'house-door', to: '/student', exact: true },
+    { label: 'Daftar Ujian', icon: 'journal-check', to: '/student/assignments' },
+];

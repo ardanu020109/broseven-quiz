@@ -14,6 +14,7 @@ class QuestionService
 {
     public function create(QuestionPackage $package, array $data, ?UploadedFile $image): Question
     {
+        $this->assertEditable($package);
         if ($package->questions()->count() >= QuestionPackageService::MAX_QUESTIONS) {
             throw ValidationException::withMessages([
                 'body' => ['Satu paket maksimal berisi '.QuestionPackageService::MAX_QUESTIONS.' soal.'],
@@ -44,6 +45,7 @@ class QuestionService
 
     public function update(Question $question, array $data, ?UploadedFile $image, bool $removeImage): Question
     {
+        $this->assertEditable($question->package);
         $oldImage = $question->image_path;
         $newPath = $image?->store('question-images', 'public') ?: null;
 
@@ -77,6 +79,7 @@ class QuestionService
 
     public function delete(Question $question): void
     {
+        $this->assertEditable($question->package);
         $image = $question->image_path;
 
         $question->delete();
@@ -89,6 +92,7 @@ class QuestionService
     /** @param  array<int, int|string>  $ids */
     public function reorder(QuestionPackage $package, array $ids): void
     {
+        $this->assertEditable($package);
         $owned = $package->questions()->whereIn('id', $ids)->count();
 
         if ($owned !== count($ids)) {
@@ -100,6 +104,16 @@ class QuestionService
                 Question::query()->whereKey($id)->update(['sort_order' => $index + 1]);
             }
         });
+    }
+
+    /** Soal terkunci setelah ada student yang mengerjakan paket ini (menjaga keutuhan riwayat jawaban). */
+    private function assertEditable(QuestionPackage $package): void
+    {
+        if (\App\Models\ExamAttempt::query()->where('question_package_id', $package->id)->exists()) {
+            throw ValidationException::withMessages([
+                'package' => ['Soal terkunci karena sudah ada student yang mengerjakan paket ini.'],
+            ]);
+        }
     }
 
     private function attributes(array $data): array

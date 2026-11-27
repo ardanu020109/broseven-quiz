@@ -57,6 +57,11 @@ class QuestionPackage extends Model
         return $this->hasMany(Question::class);
     }
 
+    public function attempts(): HasMany
+    {
+        return $this->hasMany(\App\Models\ExamAttempt::class, 'question_package_id');
+    }
+
     /** draft | scheduled | open | ended */
     public function availability(): string
     {

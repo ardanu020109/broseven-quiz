@@ -122,9 +122,35 @@ const routes = [
     },
     {
         path: '/student',
-        name: 'student.dashboard',
-        component: DashboardPlaceholder,
-        meta: { requiresAuth: true, roles: ['student'], title: 'Dashboard Student' },
+        component: () => import('@/layouts/StudentLayout.vue'),
+        meta: { requiresAuth: true, roles: ['student'] },
+        children: [
+            {
+                path: '',
+                name: 'student.dashboard',
+                component: () => import('@/pages/student/DashboardPage.vue'),
+                meta: { title: 'Dashboard Student' },
+            },
+            {
+                path: 'assignments',
+                name: 'student.assignments',
+                component: () => import('@/pages/student/AssignmentsPage.vue'),
+                meta: { title: 'Daftar Ujian' },
+            },
+            {
+                path: 'account',
+                name: 'student.account',
+                component: () => import('@/pages/shared/AccountSettingsPage.vue'),
+                meta: { title: 'Pengaturan Akun' },
+            },
+        ],
+    },
+    {
+        path: '/student/exams/:id(\\d+)',
+        name: 'student.exam',
+        component: () => import('@/pages/student/ExamPage.vue'),
+        props: (route) => ({ id: Number(route.params.id) }),
+        meta: { requiresAuth: true, roles: ['student'], title: 'Ujian' },
     },
 
     {

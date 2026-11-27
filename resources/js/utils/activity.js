@@ -19,6 +19,8 @@ const icons = {
     'package.deactivated': 'toggle-off',
     'package.deleted': 'journal-x',
     'assignment.created': 'send',
+    'exam.started': 'play-circle',
+    'exam.submitted': 'check2-circle',
     'assignment.updated': 'calendar-check',
     'assignment.deleted': 'send-x',
     'assignment.students_added': 'person-plus',

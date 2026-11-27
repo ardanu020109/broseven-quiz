@@ -34,6 +34,7 @@ class QuestionPackageController extends Controller
                 'questions',
                 'questions as multiple_choice_count' => fn ($q) => $q->where('type', 'multiple_choice'),
                 'questions as essay_count' => fn ($q) => $q->where('type', 'essay'),
+                'attempts',
             ])
             ->withSum('questions as total_weight', 'weight');
     }

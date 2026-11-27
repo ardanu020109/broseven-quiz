@@ -141,6 +141,10 @@ async function submit() {
     } catch (error) {
         if (error.response?.status === 422) {
             errors.value = error.response.data.errors ?? {};
+
+            if (errors.value.package?.[0]) {
+                toast.error(errors.value.package[0]);
+            }
         } else {
             toast.error(error.response?.data?.message ?? 'Gagal menyimpan soal.');
         }

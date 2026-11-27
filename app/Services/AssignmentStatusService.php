@@ -30,6 +30,20 @@ class AssignmentStatusService
         ]);
     }
 
+    /** Sama dengan syncExpired(), tetapi hanya untuk satu student (dipakai halaman student). */
+    public function syncExpiredForStudent(int $studentId): int
+    {
+        return DB::table('assignment_students')
+            ->join('assignments', 'assignments.id', '=', 'assignment_students.assignment_id')
+            ->where('assignment_students.student_id', $studentId)
+            ->where('assignment_students.status', AssignmentStatus::Assigned->value)
+            ->where('assignments.deadline_at', '<', now())
+            ->update([
+                'assignment_students.status' => AssignmentStatus::Expired->value,
+                'assignment_students.updated_at' => now(),
+            ]);
+    }
+
     /** Deadline diperpanjang: student Expired (yang belum pernah mulai) kembali menjadi Assigned. */
     public function reviveFor(Assignment $assignment): void
     {

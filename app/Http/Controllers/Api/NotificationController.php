@@ -21,9 +21,9 @@ class NotificationController extends Controller
             $studentIds = User::query()->students()->where('teacher_id', $user->id)->select('id');
 
             $query->where(fn ($q) => $q->where('user_id', $user->id)->orWhereIn('user_id', $studentIds));
-        } elseif (! $user->isSuperadmin()) {
-            // Student: ditambahkan pada fase Student.
-            return response()->json(['data' => []]);
+        } elseif ($user->isStudent()) {
+            // Student: aktivitas dirinya sendiri.
+            $query->where('user_id', $user->id);
         }
 
         $logs = $query->latest('created_at')->latest('id')->limit(10)->get();

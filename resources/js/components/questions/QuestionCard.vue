@@ -5,6 +5,7 @@ defineProps({
     question: { type: Object, required: true },
     index: { type: Number, required: true },
     total: { type: Number, required: true },
+    locked: { type: Boolean, default: false },
 });
 
 defineEmits(['edit', 'delete', 'move']);
@@ -21,7 +22,7 @@ const letter = (i) => String.fromCharCode(65 + i);
             </span>
             <span class="badge badge--muted">Bobot {{ formatNumber(question.weight) }}</span>
 
-            <div class="question-card__actions">
+            <div v-if="!locked" class="question-card__actions">
                 <button type="button" class="icon-btn" :disabled="index === 0" aria-label="Naikkan" @click="$emit('move', -1)">
                     <i class="bi bi-arrow-up"></i>
                 </button>
@@ -35,6 +36,7 @@ const letter = (i) => String.fromCharCode(65 + i);
                     <i class="bi bi-trash"></i>
                 </button>
             </div>
+            <span v-else class="badge badge--muted question-card__actions"><i class="bi bi-lock-fill"></i> Terkunci</span>
         </header>
 
         <p class="question-card__body">{{ question.body }}</p>

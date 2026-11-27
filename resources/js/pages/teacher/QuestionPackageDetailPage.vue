@@ -76,6 +76,11 @@ onMounted(loadAll);
 watch(() => props.id, loadAll);
 
 function openCreateQuestion() {
+    if (pkg.value?.locked) {
+        toast.error('Soal terkunci karena sudah ada student yang mengerjakan paket ini.');
+
+        return;
+    }
     editingQuestion.value = null;
     questionFormOpen.value = true;
 }
@@ -214,7 +219,8 @@ function onPackageSaved(updated) {
                 <div class="panel__head">
                     <div>
                         <h2 class="panel__title">Daftar soal</h2>
-                        <p class="panel__lead" style="margin-bottom: 0">Gunakan panah untuk mengubah urutan soal.</p>
+                        <p v-if="pkg.locked" class="notice" style="margin-bottom: 0"><i class="bi bi-lock-fill"></i><span>Soal terkunci karena sudah ada student yang mengerjakan paket ini.</span></p>
+                        <p v-else class="panel__lead" style="margin-bottom: 0">Gunakan panah untuk mengubah urutan soal.</p>
                     </div>
                     <button type="button" class="btn btn--primary btn--sm" @click="openCreateQuestion">
                         <i class="bi bi-plus-lg"></i> Tambah soal
@@ -232,6 +238,7 @@ function onPackageSaved(updated) {
                         :question="question"
                         :index="index"
                         :total="questions.length"
+                        :locked="pkg.locked"
                         @edit="openEditQuestion(question)"
                         @delete="deleting = question"
                         @move="move(index, $event)"

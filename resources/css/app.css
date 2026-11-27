@@ -23,3 +23,6 @@
 @import './pages/accounts.css';
 @import './pages/questions.css';
 @import './pages/assignments.css';
+@import './layouts/student.css';
+@import './pages/student.css';
+@import './pages/exam.css';

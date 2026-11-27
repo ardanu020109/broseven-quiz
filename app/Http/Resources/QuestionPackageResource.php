@@ -32,6 +32,7 @@ class QuestionPackageResource extends JsonResource
             'is_active' => $this->is_active,
             'availability' => $this->availability(),
             'questions_count' => (int) ($attributes['questions_count'] ?? 0),
+            'locked' => (int) ($attributes['attempts_count'] ?? 0) > 0,
             'multiple_choice_count' => (int) ($attributes['multiple_choice_count'] ?? 0),
             'essay_count' => (int) ($attributes['essay_count'] ?? 0),
             'total_weight' => (float) ($attributes['total_weight'] ?? 0),
