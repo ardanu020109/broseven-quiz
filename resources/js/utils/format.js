@@ -18,9 +18,29 @@ const inputParts = new Intl.DateTimeFormat('en-CA', {
 });
 const numberFormat = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
 
-export const formatDateTime = (iso) => (iso ? dateTime.format(new Date(iso)) : '-');
+const partsOf = (iso) => Object.fromEntries(inputParts.formatToParts(new Date(iso)).map((p) => [p.type, p.value]));
 
-export const formatDate = (iso) => (iso ? dateOnly.format(new Date(iso)) : '-');
+// Format Indonesia: dd/mm/yyyy HH:mm (WITA)
+export const formatDateTime = (iso) => {
+    if (!iso) {
+        return '-';
+    }
+
+    const p = partsOf(iso);
+
+    return `${p.day}/${p.month}/${p.year} ${p.hour}:${p.minute}`;
+};
+
+// Format Indonesia: dd/mm/yyyy (WITA)
+export const formatDate = (iso) => {
+    if (!iso) {
+        return '-';
+    }
+
+    const p = partsOf(iso);
+
+    return `${p.day}/${p.month}/${p.year}`;
+};
 
 export const formatNumber = (value) => numberFormat.format(Number(value ?? 0));
 

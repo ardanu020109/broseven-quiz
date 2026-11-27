@@ -3,6 +3,7 @@ import { computed, reactive, ref, watch } from 'vue';
 import BaseModal from '@/components/common/BaseModal.vue';
 import FormField from '@/components/common/FormField.vue';
 import SingleSelect from '@/components/common/SingleSelect.vue';
+import DateTimeInput from '@/components/common/DateTimeInput.vue';
 import StudentPicker from './StudentPicker.vue';
 import { assignmentApi } from '@/services/assignmentService';
 import { useToast } from '@/composables/useToast';
@@ -226,11 +227,11 @@ async function submit() {
 
             <div class="form-grid">
                 <FormField label="Waktu mulai" for-id="as_start" :hint="isEdit ? 'Waktu WITA.' : 'Waktu WITA. Kosongkan untuk mulai sekarang.'" :error="errors.start_at?.[0]">
-                    <input id="as_start" v-model="form.start_at" type="datetime-local" class="form-control" :disabled="locked" :class="{ 'form-control--error': errors.start_at }" />
+                    <DateTimeInput id="as_start" v-model="form.start_at" default-time="08:00" :disabled="locked" :invalid="Boolean(errors.start_at)" />
                 </FormField>
 
                 <FormField label="Deadline" for-id="as_deadline" required hint="Waktu WITA. Setelah deadline, student yang belum mulai menjadi Kedaluwarsa." :error="errors.deadline_at?.[0]">
-                    <input id="as_deadline" v-model="form.deadline_at" type="datetime-local" class="form-control" :class="{ 'form-control--error': errors.deadline_at }" />
+                    <DateTimeInput id="as_deadline" v-model="form.deadline_at" default-time="23:59" :invalid="Boolean(errors.deadline_at)" />
                 </FormField>
 
                 <FormField label="Durasi pengerjaan (menit)" for-id="as_duration" required :error="errors.duration_minutes?.[0]">

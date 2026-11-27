@@ -3,6 +3,7 @@ import { reactive, ref, watch } from 'vue';
 import BaseModal from '@/components/common/BaseModal.vue';
 import FormField from '@/components/common/FormField.vue';
 import SingleSelect from '@/components/common/SingleSelect.vue';
+import DateTimeInput from '@/components/common/DateTimeInput.vue';
 import { packageApi } from '@/services/questionService';
 import { useToast } from '@/composables/useToast';
 import { fromLocalInput, toLocalInput } from '@/utils/format';
@@ -123,11 +124,11 @@ async function submit() {
             </FormField>
 
             <FormField label="Dapat dikerjakan mulai" for-id="pk_start" hint="Waktu WITA. Kosongkan jika tanpa batas awal." :error="errors.start_at?.[0]">
-                <input id="pk_start" v-model="form.start_at" type="datetime-local" class="form-control" />
+                <DateTimeInput id="pk_start" v-model="form.start_at" default-time="08:00" :invalid="Boolean(errors.start_at)" />
             </FormField>
 
             <FormField label="Dapat dikerjakan sampai" for-id="pk_end" hint="Waktu WITA. Kosongkan jika tanpa batas akhir." :error="errors.end_at?.[0]">
-                <input id="pk_end" v-model="form.end_at" type="datetime-local" class="form-control" :class="{ 'form-control--error': errors.end_at }" />
+                <DateTimeInput id="pk_end" v-model="form.end_at" default-time="23:59" :invalid="Boolean(errors.end_at)" />
             </FormField>
 
             <div class="is-full stack">

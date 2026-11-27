@@ -1,0 +1,171 @@
+.dtinput {
+    position: relative;
+    width: 100%;
+}
+
+.dtinput__control {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.dtinput__input {
+    padding-right: 48px;
+    font-variant-numeric: tabular-nums;
+}
+
+.dtinput.is-invalid .dtinput__input {
+    border-color: var(--color-danger);
+}
+
+.dtinput.is-invalid .dtinput__input:focus {
+    box-shadow: 0 0 0 4px #fde8e8;
+}
+
+.dtinput__toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--color-text-muted);
+    transform: translateY(-50%);
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.dtinput__toggle:hover:not(:disabled),
+.dtinput.is-open .dtinput__toggle {
+    background: var(--color-primary-soft);
+    color: var(--color-primary-dark);
+}
+
+.dtinput__toggle:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ---------- Panel kalender ---------- */
+.dtpanel {
+    position: fixed;
+    z-index: 400;
+    width: min(300px, calc(100vw - 16px));
+    padding: var(--space-3);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    box-shadow: var(--shadow-lg);
+    animation: sselect-in 0.15s ease;
+}
+
+.dtpanel.is-up {
+    transform: translateY(-100%);
+}
+
+.dtpanel__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    margin-bottom: var(--space-2);
+}
+
+.dtpanel__head .icon-btn {
+    width: 30px;
+    height: 30px;
+}
+
+.dtpanel__title {
+    flex: 1;
+    text-align: center;
+    font-size: 0.95rem;
+}
+
+.dtpanel__grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 2px;
+}
+
+.dtpanel__weekday {
+    padding: 4px 0;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.dtpanel__day {
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--color-dark);
+    font-size: 0.86rem;
+    font-weight: 600;
+    transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.dtpanel__day:hover {
+    background: var(--color-primary-soft);
+}
+
+.dtpanel__day.is-outside {
+    color: #9db3ab;
+    font-weight: 500;
+}
+
+.dtpanel__day.is-today {
+    box-shadow: inset 0 0 0 1.5px var(--color-primary);
+}
+
+.dtpanel__day.is-selected {
+    background: var(--color-primary);
+    color: var(--color-white);
+    box-shadow: none;
+}
+
+.dtpanel__time {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px dashed var(--color-border);
+}
+
+.dtpanel__time > i {
+    color: var(--color-primary);
+}
+
+.dtpanel__time .form-control {
+    width: 58px;
+    padding: 8px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.dtpanel__time small {
+    margin-left: auto;
+    font-size: 0.72rem;
+}
+
+.dtpanel__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
+}
+
+.dtpanel__actions .btn:last-child {
+    margin-left: auto;
+}

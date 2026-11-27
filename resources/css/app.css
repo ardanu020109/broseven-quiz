@@ -11,6 +11,7 @@
 @import './components/admin-ui.css';
 @import './components/table.css';
 @import './components/single-select.css';
+@import './components/datetime-input.css';
 @import './layouts/public.css';
 @import './layouts/dashboard.css';
 @import './pages/landing.css';
