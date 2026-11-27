@@ -5,6 +5,9 @@ import { formatNumber } from '@/utils/format';
 const props = defineProps({
     question: { type: Object, required: true },
     busy: { type: Boolean, default: false },
+    // true = tampilan student: tanpa tombol pemeriksaan manual
+    readonly: { type: Boolean, default: false },
+    studentLabel: { type: String, default: 'Jawaban student' },
 });
 
 const emit = defineEmits(['review']);
@@ -55,7 +58,7 @@ function optionClass(option) {
             <li v-for="(option, index) in question.options" :key="option.id" :class="optionClass(option)">
                 <span class="option-list__letter">{{ letter(index) }}</span>
                 <span>{{ option.body }}</span>
-                <span v-if="question.selected_option_id === option.id" class="option-tag">Jawaban student</span>
+                <span v-if="question.selected_option_id === option.id" class="option-tag">{{ studentLabel }}</span>
                 <i v-if="option.is_correct" class="bi bi-check-circle-fill option-list__check"></i>
             </li>
         </ol>
@@ -64,7 +67,7 @@ function optionClass(option) {
         <template v-else>
             <div class="answer-compare">
                 <div class="answer-box answer-box--student">
-                    <small>Jawaban student</small>
+                    <small>{{ studentLabel }}</small>
                     <p v-if="question.answered">{{ question.answer_text }}</p>
                     <p v-else class="muted">Tidak dijawab.</p>
                 </div>
@@ -86,7 +89,7 @@ function optionClass(option) {
                 <p v-if="isManual" class="form-hint" style="margin-top: 6px">Persentase di atas adalah hasil otomatis. Nilai soal ini ditentukan secara manual oleh teacher.</p>
             </div>
 
-            <div v-if="question.answered" class="review-actions">
+            <div v-if="question.answered && !readonly" class="review-actions">
                 <strong>Pemeriksaan manual:</strong>
                 <button type="button" class="btn btn--ghost btn--sm" :disabled="busy || (isManual && question.is_correct)" @click="emit('review', true)">
                     <i class="bi bi-check-circle"></i> Tandai benar

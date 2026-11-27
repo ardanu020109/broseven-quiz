@@ -92,6 +92,9 @@ async function start() {
                 </div>
                 <p v-else class="exam-card__note"><i class="bi bi-hourglass-split"></i> Jawaban sudah dikumpulkan. Menunggu pemeriksaan.</p>
                 <p v-if="item.attempt?.submitted_at" class="exam-card__note">Dikumpulkan: {{ formatDateTime(item.attempt.submitted_at) }}</p>
+                <RouterLink v-if="item.attempt?.id" :to="'/student/results/' + item.attempt.id" class="btn btn--ghost btn--sm">
+                    <i class="bi bi-eye"></i> Lihat hasil
+                </RouterLink>
             </template>
 
             <template v-else>

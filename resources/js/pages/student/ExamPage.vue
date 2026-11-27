@@ -452,9 +452,10 @@ onBeforeUnmount(stopTimers);
                 {{ finished.timedOut
                     ? 'Jawaban yang sudah tersimpan telah dikumpulkan otomatis.'
                     : 'Terima kasih! Jawaban Anda sudah tersimpan dan tidak dapat diubah lagi.' }}
-                Hasil dapat dilihat setelah ujian diperiksa.
+                Nilai Anda dapat langsung dilihat di menu Riwayat dan Hasil.
             </p>
-            <RouterLink to="/student/assignments" class="btn btn--primary btn--lg"><i class="bi bi-journal-check"></i> Kembali ke Daftar Ujian</RouterLink>
+            <RouterLink to="/student/results" class="btn btn--primary btn--lg"><i class="bi bi-clipboard-data"></i> Lihat Hasil</RouterLink>
+            <RouterLink to="/student/assignments" class="btn btn--ghost"><i class="bi bi-journal-check"></i> Kembali ke Daftar Ujian</RouterLink>
         </div>
     </div>
 

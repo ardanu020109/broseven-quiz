@@ -242,3 +242,57 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Tren nilai (Student) ---------- */
+.bar-chart--auto {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+}
+
+.bar-chart__col--fail .bar-chart__bar {
+    background: linear-gradient(180deg, var(--color-secondary), var(--color-secondary-dark));
+}
+
+.bar-chart__col--link {
+    color: inherit;
+}
+
+.bar-chart__col--link:hover .bar-chart__bar {
+    filter: brightness(1.08);
+}
+
+.result-link {
+    color: var(--color-dark);
+}
+
+.result-link:hover {
+    color: var(--color-primary-dark);
+}
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.chart-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.chart-legend i {
+    width: 12px;
+    height: 12px;
+    border-radius: 4px;
+    background: var(--color-primary);
+}
+
+.chart-legend i.is-fail {
+    background: var(--color-secondary);
+}

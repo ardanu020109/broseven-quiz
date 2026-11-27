@@ -4,6 +4,10 @@ export const studentApi = {
     dashboard: async () => (await http.get('/student/dashboard')).data.data,
     assignments: async (params) => (await http.get('/student/assignments', { params })).data,
     start: async (id) => (await http.post(`/student/assignments/${id}/start`)).data,
+
+    // Respons berisi { data, meta, links, summary }
+    results: async (params) => (await http.get('/student/results', { params })).data,
+    result: async (id) => (await http.get(`/student/results/${id}`)).data.data,
 };
 
 export const examApi = {

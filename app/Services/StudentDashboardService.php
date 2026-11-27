@@ -13,12 +13,14 @@ class StudentDashboardService
     public function __construct(
         private readonly ExamService $exams,
         private readonly AssignmentStatusService $statuses,
+        private readonly StudentResultService $results,
     ) {
     }
 
     public function summary(User $student): array
     {
-        $this->exams->finalizeExpired($student->id);
+        // Kumpulkan ujian yang waktunya habis dan periksa yang belum dinilai.
+        $this->results->prepare($student);
         $this->statuses->syncExpiredForStudent($student->id);
 
         $byStatus = DB::table('assignment_students')
@@ -70,6 +72,7 @@ class StudentDashboardService
                 'at' => ($last->submitted_at ?? $last->started_at)?->toIso8601String(),
             ] : null,
             'upcoming' => $upcoming,
+            'recent_results' => $this->recentResults($student),
             'recent_activities' => ActivityLog::query()
                 ->where('user_id', $student->id)
                 ->latest('created_at')
@@ -84,5 +87,26 @@ class StudentDashboardService
                 ])
                 ->all(),
         ];
+    }
+
+    /** @return array<int, array<string, mixed>> */
+    private function recentResults(User $student): array
+    {
+        return ExamAttempt::query()
+            ->with('package')
+            ->where('student_id', $student->id)
+            ->whereNotNull('graded_at')
+            ->orderByDesc('submitted_at')
+            ->orderByDesc('id')
+            ->limit(4)
+            ->get()
+            ->map(fn (ExamAttempt $a) => [
+                'id' => $a->id,
+                'title' => $a->package?->title,
+                'percentage' => round((float) $a->percentage, 1),
+                'passed' => (bool) $a->passed,
+                'submitted_at' => $a->submitted_at?->toIso8601String(),
+            ])
+            ->all();
     }
 }

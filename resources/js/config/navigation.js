@@ -29,4 +29,5 @@ export const accountPaths = {
 export const studentNav = [
     { label: 'Dashboard', icon: 'house-door', to: '/student', exact: true },
     { label: 'Daftar Ujian', icon: 'journal-check', to: '/student/assignments' },
+    { label: 'Riwayat & Hasil', icon: 'clipboard-data', to: '/student/results' },
 ];

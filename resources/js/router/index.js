@@ -158,6 +158,19 @@ const routes = [
                 meta: { title: 'Daftar Ujian' },
             },
             {
+                path: 'results',
+                name: 'student.results',
+                component: () => import('@/pages/student/ResultsPage.vue'),
+                meta: { title: 'Riwayat dan Hasil Ujian' },
+            },
+            {
+                path: 'results/:id(\\d+)',
+                name: 'student.result',
+                component: () => import('@/pages/student/ResultDetailPage.vue'),
+                props: (route) => ({ id: Number(route.params.id) }),
+                meta: { title: 'Hasil Ujian' },
+            },
+            {
                 path: 'account',
                 name: 'student.account',
                 component: () => import('@/pages/shared/AccountSettingsPage.vue'),

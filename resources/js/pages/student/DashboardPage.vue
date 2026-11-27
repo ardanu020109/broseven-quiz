@@ -16,6 +16,7 @@ const error = ref('');
 const counts = computed(() => data.value?.counts ?? {});
 const scores = computed(() => data.value?.scores ?? {});
 const upcoming = computed(() => data.value?.upcoming ?? []);
+const recent = computed(() => data.value?.recent_results ?? []);
 const activities = computed(() => data.value?.recent_activities ?? []);
 const last = computed(() => data.value?.last_activity ?? null);
 
@@ -101,22 +102,46 @@ onMounted(load);
                 </div>
             </section>
 
-            <section class="panel">
-                <h2 class="panel__title">Aktivitas terakhir</h2>
-                <p class="panel__lead">Riwayat aktivitas ujian Anda.</p>
+            <div class="dash-grid" style="margin-bottom: 0">
+                <section class="panel">
+                    <div class="panel__head">
+                        <div>
+                            <h2 class="panel__title">Hasil terbaru</h2>
+                            <p class="panel__lead" style="margin-bottom: 0">Nilai dari ujian yang sudah diperiksa.</p>
+                        </div>
+                        <RouterLink to="/student/results" class="btn btn--ghost btn--sm">Lihat semua</RouterLink>
+                    </div>
 
-                <div v-if="loading" class="state-block"><span class="spinner"></span></div>
-                <p v-else-if="!activities.length" class="muted">Belum ada aktivitas tercatat.</p>
-                <div v-else class="activity-list">
-                    <div v-for="item in activities" :key="item.id" class="activity-item">
-                        <span class="activity-item__icon"><i :class="`bi bi-${activityIcon(item.action)}`"></i></span>
-                        <div class="activity-item__text">
-                            {{ item.description }}
-                            <div class="activity-item__meta">{{ timeAgo(item.created_at) }}</div>
+                    <div v-if="loading" class="state-block"><span class="spinner"></span></div>
+                    <p v-else-if="!recent.length" class="muted">Belum ada hasil ujian.</p>
+                    <div v-else class="item-list">
+                        <RouterLink v-for="item in recent" :key="item.id" :to="'/student/results/' + item.id" class="item-card result-link">
+                            <div class="item-card__body">
+                                <p class="item-card__title">{{ item.title }}</p>
+                                <p class="item-card__text">{{ formatDateTime(item.submitted_at) }}</p>
+                            </div>
+                            <span class="badge" :class="item.passed ? 'badge--success' : 'badge--danger'">{{ item.percentage }}%</span>
+                        </RouterLink>
+                    </div>
+                </section>
+
+                <section class="panel">
+                    <h2 class="panel__title">Aktivitas terakhir</h2>
+                    <p class="panel__lead">Riwayat aktivitas ujian Anda.</p>
+
+                    <div v-if="loading" class="state-block"><span class="spinner"></span></div>
+                    <p v-else-if="!activities.length" class="muted">Belum ada aktivitas tercatat.</p>
+                    <div v-else class="activity-list">
+                        <div v-for="item in activities" :key="item.id" class="activity-item">
+                            <span class="activity-item__icon"><i :class="`bi bi-${activityIcon(item.action)}`"></i></span>
+                            <div class="activity-item__text">
+                                {{ item.description }}
+                                <div class="activity-item__meta">{{ timeAgo(item.created_at) }}</div>
+                            </div>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
+            </div>
         </template>
     </div>
 </template>

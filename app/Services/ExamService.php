@@ -76,6 +76,7 @@ class ExamService
                 && $attempt->submitted_at === null
                 && $now->lt($attempt->expires_at),
             'attempt' => $attempt ? [
+                'id' => $attempt->id,
                 'started_at' => $attempt->started_at?->toIso8601String(),
                 'expires_at' => $attempt->expires_at?->toIso8601String(),
                 'submitted_at' => $attempt->submitted_at?->toIso8601String(),
