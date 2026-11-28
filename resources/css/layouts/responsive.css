@@ -1,0 +1,152 @@
+/* ============================================================
+   Lapisan penyempurnaan: responsive, aksesibilitas, performa.
+   Dimuat paling akhir agar dapat menimpa gaya dasar.
+   ============================================================ */
+
+/* ---------- Performa: lewati render soal di luar layar ---------- */
+.question-card,
+.qresult {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 260px;
+}
+
+/* ---------- Aksesibilitas: kurangi gerakan ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Indikator memuat tetap berputar agar status tetap terlihat. */
+    .spinner {
+        animation-duration: 0.9s !important;
+        animation-iteration-count: infinite !important;
+    }
+}
+
+/* ---------- Layar sentuh: target ketuk lebih besar ---------- */
+@media (pointer: coarse) {
+    .icon-btn {
+        width: 42px;
+        height: 42px;
+    }
+
+    .btn--sm {
+        min-height: 42px;
+    }
+
+    .tabs__item,
+    .pagination__btn {
+        min-height: 42px;
+    }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 960px) {
+    .page-header {
+        align-items: flex-start;
+    }
+
+    .toolbar__actions {
+        width: 100%;
+    }
+}
+
+/* ---------- HP ---------- */
+@media (max-width: 640px) {
+    .container {
+        padding-inline: var(--space-4);
+    }
+
+    .dash-layout__content {
+        padding-inline: var(--space-3);
+    }
+
+    .panel {
+        padding: var(--space-4);
+    }
+
+    .table-card {
+        padding: 0;
+    }
+
+    /* Tombol aksi di header halaman memenuhi lebar layar */
+    .page-header > div:last-child,
+    .page-header .info-actions {
+        width: 100%;
+    }
+
+    .page-header > div:last-child > .btn,
+    .page-header .info-actions .btn {
+        flex: 1 1 auto;
+    }
+
+    /* Filter bertumpuk vertikal */
+    .toolbar__filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .toolbar__filters .search-input,
+    .toolbar__filters .sselect,
+    .toolbar__filters .dtinput {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+    }
+
+    .toolbar__actions .btn {
+        flex: 1 1 auto;
+    }
+
+    /* Modal hampir penuh layar, tombol footer melebar */
+    .modal {
+        padding: var(--space-2);
+    }
+
+    .modal__dialog {
+        max-height: calc(100vh - 16px);
+    }
+
+    .modal__header,
+    .modal__body,
+    .modal__footer {
+        padding-inline: var(--space-4);
+    }
+
+    .modal__footer .btn {
+        flex: 1 1 auto;
+    }
+
+    .pagination {
+        justify-content: center;
+    }
+
+    .stat-card {
+        padding: var(--space-4);
+    }
+
+    .stat-card__value {
+        font-size: 1.5rem;
+    }
+
+    .s-hero .btn,
+    .cta .btn {
+        width: 100%;
+    }
+
+    .settings-bar__buttons,
+    .settings-bar__buttons .btn {
+        flex: 1 1 auto;
+    }
+
+    .toast-stack {
+        right: var(--space-2);
+        left: var(--space-2);
+        width: auto;
+    }
+}
