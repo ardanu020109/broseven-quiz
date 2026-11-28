@@ -15,7 +15,6 @@ use App\Http\Controllers\Api\Student\AssignmentController as StudentAssignmentCo
 use App\Http\Controllers\Api\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Api\Student\ExamController as StudentExamController;
 use App\Http\Controllers\Api\Student\ResultController as StudentResultController;
-use App\Http\Controllers\Api\SystemController;
 use App\Http\Controllers\Api\Teacher\AssignmentController;
 use App\Http\Controllers\Api\Teacher\QuestionCategoryController;
 use App\Http\Controllers\Api\Teacher\ResultController;
@@ -27,8 +26,6 @@ use App\Http\Controllers\SpaController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('api')->group(function () {
-    // SEMENTARA (hapus sebelum deployment)
-    Route::get('/ping', [SystemController::class, 'ping']);
 
     // Publik
     Route::get('/public/landing', PublicLandingController::class)->middleware('throttle:60,1');
@@ -60,8 +57,6 @@ Route::prefix('api')->group(function () {
 
         // ---------------- Superadmin ----------------
         Route::prefix('superadmin')->middleware('role:superadmin')->group(function () {
-            // SEMENTARA (hapus sebelum deployment)
-            Route::get('/ping', [SystemController::class, 'rolePing']);
 
             Route::get('/dashboard', DashboardController::class);
 
@@ -113,10 +108,7 @@ Route::prefix('api')->group(function () {
             Route::delete('/students/{id}', [StudentController::class, 'destroy'])->whereNumber('id');
         });
 
-        // SEMENTARA: endpoint uji pembatasan role (hapus sebelum deployment)
         Route::prefix('teacher')->middleware('role:teacher')->group(function () {
-            // SEMENTARA (hapus sebelum deployment)
-            Route::get('/ping', [SystemController::class, 'rolePing']);
 
             Route::get('/dashboard', TeacherDashboardController::class);
 
@@ -183,8 +175,6 @@ Route::prefix('api')->group(function () {
         });
 
         Route::prefix('student')->middleware('role:student')->group(function () {
-            // SEMENTARA (hapus sebelum deployment)
-            Route::get('/ping', [SystemController::class, 'rolePing']);
 
             Route::get('/dashboard', StudentDashboardController::class);
 

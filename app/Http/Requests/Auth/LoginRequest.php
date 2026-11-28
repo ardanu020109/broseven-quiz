@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use App\Support\SecurityLogger;
 
 class LoginRequest extends FormRequest
 {
@@ -53,6 +54,8 @@ class LoginRequest extends FormRequest
         if (! $success) {
             RateLimiter::hit($this->throttleKey());
 
+            SecurityLogger::warning('login.failed', ['login' => mb_substr($login, 0, 60)]);
+
             throw ValidationException::withMessages([
                 'login' => 'Username/email atau password salah.',
             ]);
@@ -76,6 +79,8 @@ class LoginRequest extends FormRequest
         }
 
         event(new Lockout($this));
+
+        SecurityLogger::warning('login.lockout', ['login' => mb_substr((string) $this->input('login'), 0, 60)]);
 
         $seconds = RateLimiter::availableIn($this->throttleKey());
 

@@ -110,7 +110,7 @@ async function submit() {
                 v-if="!account"
                 label="Password awal (opsional)"
                 for-id="acc_password"
-                :hint="`Kosongkan untuk memakai password default (${role}12345). Minimal 8 karakter.`"
+                :hint="`Kosongkan untuk memakai password default (${role}12345). Jika diisi: minimal 8 karakter, huruf dan angka.`"
                 :error="errors.password?.[0]"
             >
                 <div class="input-group input-group--toggle">

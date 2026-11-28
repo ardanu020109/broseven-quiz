@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Throwable;
@@ -187,7 +188,7 @@ class AccountImportService
                 [
                     'name' => ['required', 'string', 'min:2', 'max:100'],
                     'username' => ['nullable', 'string', 'regex:'.UsernameGenerator::PATTERN],
-                    'password' => ['nullable', 'string', 'min:8', 'max:100'],
+                    'password' => ['nullable', 'string', 'max:100', Password::defaults()],
                 ],
                 [
                     'username.regex' => 'Username hanya boleh huruf kecil, angka, titik, garis bawah, dan strip (3-50 karakter).',

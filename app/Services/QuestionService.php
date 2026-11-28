@@ -21,7 +21,7 @@ class QuestionService
             ]);
         }
 
-        $path = $image?->store('question-images', 'public') ?: null;
+        $path = ($image ? app(\App\Services\ImageStorage::class)->store($image, 'question-images', 1600) : null) ?: null;
         $order = ((int) Question::query()->where('question_package_id', $package->id)->max('sort_order')) + 1;
 
         try {
@@ -47,7 +47,7 @@ class QuestionService
     {
         $this->assertEditable($question->package);
         $oldImage = $question->image_path;
-        $newPath = $image?->store('question-images', 'public') ?: null;
+        $newPath = ($image ? app(\App\Services\ImageStorage::class)->store($image, 'question-images', 1600) : null) ?: null;
 
         try {
             DB::transaction(function () use ($question, $data, $newPath, $removeImage) {

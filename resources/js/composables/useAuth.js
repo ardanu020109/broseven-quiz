@@ -7,6 +7,17 @@ const state = reactive({
     initialized: false,
 });
 
+// Hapus jejak lokal (jawaban ujian yang belum terkirim) agar tidak tertinggal di perangkat bersama.
+function clearLocalTraces() {
+    try {
+        Object.keys(window.localStorage)
+            .filter((key) => key.startsWith('exam_pending_'))
+            .forEach((key) => window.localStorage.removeItem(key));
+    } catch {
+        // penyimpanan tidak tersedia: abaikan
+    }
+}
+
 export function useAuth() {
     const user = computed(() => state.user);
     const isAuthenticated = computed(() => state.user !== null);
@@ -37,6 +48,7 @@ export function useAuth() {
             await authService.logout();
         } finally {
             state.user = null;
+            clearLocalTraces();
         }
     }
 
@@ -47,6 +59,7 @@ export function useAuth() {
 
     function clear() {
         state.user = null;
+        clearLocalTraces();
     }
 
     return { user, isAuthenticated, role, init, login, logout, setUser, clear };

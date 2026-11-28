@@ -1,8 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { useAuth } from '@/composables/useAuth';
 
-const DashboardPlaceholder = () => import('@/pages/shared/DashboardPlaceholderPage.vue');
-
 const routes = [
     {
         path: '/',

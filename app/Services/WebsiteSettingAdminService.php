@@ -116,7 +116,8 @@ class WebsiteSettingAdminService
             $remove = filter_var($data["remove_{$key}"] ?? false, FILTER_VALIDATE_BOOLEAN);
 
             if ($file instanceof UploadedFile) {
-                $path = $file->store('website', 'public');
+                $maxSide = ['logo' => 800, 'favicon' => 256, 'hero_image' => 1600][$key] ?? 1600;
+                $path = app(\App\Services\ImageStorage::class)->store($file, 'website', $maxSide);
 
                 if ($path === false) {
                     Storage::disk('public')->delete($newPaths);

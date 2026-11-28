@@ -5,6 +5,7 @@ namespace App\Http\Requests\Superadmin;
 use App\Http\Requests\Concerns\NormalizesAccountInput;
 use App\Services\UsernameGenerator;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rules\Password;
 
 class StoreAccountRequest extends FormRequest
 {
@@ -21,7 +22,7 @@ class StoreAccountRequest extends FormRequest
             'name' => ['required', 'string', 'min:2', 'max:100'],
             'username' => ['nullable', 'string', 'regex:'.UsernameGenerator::PATTERN, 'unique:users,username'],
             'email' => ['nullable', 'email:rfc', 'max:120', 'unique:users,email'],
-            'password' => ['nullable', 'string', 'min:8', 'max:100'],
+            'password' => ['nullable', 'string', 'max:100', Password::defaults()],
         ];
     }
 

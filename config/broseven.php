@@ -22,6 +22,9 @@ return [
     // Batas jumlah baris data per import Excel.
     'import_max_rows' => 300,
 
+    // Query yang lebih lambat dari ini (milidetik) dicatat sebagai "slow_query" di log. 0 = nonaktif.
+    'slow_query_ms' => 500,
+
     // Lama kredensial awal dapat diunduh (menit).
     'credentials_ttl_minutes' => 15,
 

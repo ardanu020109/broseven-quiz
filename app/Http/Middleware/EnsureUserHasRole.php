@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\SecurityLogger;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -17,6 +18,11 @@ class EnsureUserHasRole
         }
 
         if (! in_array($user->role->value, $roles, true)) {
+            SecurityLogger::warning('access.denied', [
+                'role' => $user->role->value,
+                'required' => implode(',', $roles),
+            ]);
+
             abort(403, 'Anda tidak memiliki akses ke fitur ini.');
         }
 

@@ -17,7 +17,7 @@
 @import './pages/landing.css';
 @import './pages/setup-check.css';
 @import './pages/login.css';
-@import './pages/dashboard-placeholder.css';
+
 @import './pages/website-settings.css';
 @import './pages/admin-dashboard.css';
 @import './pages/accounts.css';
@@ -27,3 +27,4 @@
 @import './pages/student.css';
 @import './pages/exam.css';
 @import './pages/results.css';
+@import './layouts/responsive.css';

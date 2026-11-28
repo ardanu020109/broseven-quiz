@@ -40,6 +40,14 @@ return [
     'uploaded' => ':attribute gagal diunggah. Periksa ukuran dan format file.',
     'url' => ':attribute harus berupa URL yang valid (diawali http:// atau https://).',
 
+    'password' => [
+        'letters' => ':attribute harus mengandung minimal satu huruf.',
+        'mixed' => ':attribute harus mengandung huruf besar dan huruf kecil.',
+        'numbers' => ':attribute harus mengandung minimal satu angka.',
+        'symbols' => ':attribute harus mengandung minimal satu simbol.',
+        'uncompromised' => ':attribute ini pernah bocor di internet. Pilih :attribute lain.',
+    ],
+
     'attributes' => [
         'name' => 'nama',
         'username' => 'username',

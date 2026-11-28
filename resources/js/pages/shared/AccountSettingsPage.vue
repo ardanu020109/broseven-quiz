@@ -198,7 +198,7 @@ async function removePhoto() {
                             <input id="set_current" v-model="password.current_password" type="password" class="form-control" :class="{ 'form-control--error': passwordErrors.current_password }" autocomplete="current-password" />
                         </FormField>
 
-                        <FormField label="Password baru" for-id="set_new" required hint="Minimal 8 karakter." :error="passwordErrors.password?.[0]">
+                        <FormField label="Password baru" for-id="set_new" required hint="Minimal 8 karakter, mengandung huruf dan angka." :error="passwordErrors.password?.[0]">
                             <input id="set_new" v-model="password.password" type="password" class="form-control" :class="{ 'form-control--error': passwordErrors.password }" autocomplete="new-password" />
                         </FormField>
 

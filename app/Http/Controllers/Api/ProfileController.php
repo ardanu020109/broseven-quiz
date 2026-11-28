@@ -8,6 +8,7 @@ use App\Http\Requests\Account\UpdatePhotoRequest;
 use App\Http\Requests\Account\UpdateProfileRequest;
 use App\Http\Resources\UserResource;
 use App\Services\AccountService;
+use App\Services\ImageStorage;
 use App\Services\ActivityLogger;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -57,7 +58,7 @@ class ProfileController extends Controller
         $user = $request->user();
         $old = $user->profile_photo;
 
-        $user->profile_photo = $request->file('photo')->store('profile-photos', 'public');
+        $user->profile_photo = app(ImageStorage::class)->store($request->file('photo'), 'profile-photos', 512);
         $user->save();
 
         if ($old) {
